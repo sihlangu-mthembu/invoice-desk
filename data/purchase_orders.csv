@@ -1,0 +1,89 @@
+po_number,vendor_id,description,quantity,unit_price
+PO-26001,V006,24-inch monitor,1,3299.0
+PO-26001,V006,Docking station,3,2150.0
+PO-26002,V003,Overnight courier (national),2,240.0
+PO-26002,V003,Same-day courier (Gauteng),5,185.0
+PO-26003,V008,"Guarding, day shift (monthly)",1,18500.0
+PO-26003,V008,Alarm response (monthly),5,650.0
+PO-26004,V005,Office cleaning (monthly),2,9800.0
+PO-26004,V005,Window cleaning (per visit),1,2600.0
+PO-26005,V002,"CRM licence (per user, monthly)",3,420.0
+PO-26005,V002,Cloud storage 1 TB (monthly),2,310.0
+PO-26006,V007,Pull-up banner,10,1290.0
+PO-26006,V007,Branded notebooks (per 50),2,1750.0
+PO-26007,V004,Lunch platter (per head),1,145.0
+PO-26007,V004,Coffee and tea service (per head),5,38.0
+PO-26008,V001,Toner cartridge,1,1450.0
+PO-26008,V001,A4 paper (box of 5 reams),5,289.0
+PO-26009,V006,Business laptop 14-inch,3,15900.0
+PO-26009,V006,24-inch monitor,1,3299.0
+PO-26010,V003,Overnight courier (national),3,240.0
+PO-26010,V003,Same-day courier (Gauteng),5,185.0
+PO-26011,V008,Alarm response (monthly),10,650.0
+PO-26011,V008,"Guarding, day shift (monthly)",10,18500.0
+PO-26012,V005,Office cleaning (monthly),5,9800.0
+PO-26012,V005,Window cleaning (per visit),10,2600.0
+PO-26014,V007,Branded notebooks (per 50),1,1750.0
+PO-26014,V007,Pull-up banner,10,1290.0
+PO-26016,V001,Ballpoint pens (box),10,95.0
+PO-26016,V001,A4 paper (box of 5 reams),2,289.0
+PO-26018,V003,Same-day courier (Gauteng),3,185.0
+PO-26018,V003,Overnight courier (national),5,240.0
+PO-26019,V008,"Guarding, day shift (monthly)",3,18500.0
+PO-26019,V008,Alarm response (monthly),2,650.0
+PO-26020,V005,Window cleaning (per visit),5,2600.0
+PO-26020,V005,Office cleaning (monthly),5,9800.0
+PO-26021,V002,Cloud storage 1 TB (monthly),5,310.0
+PO-26021,V002,"CRM licence (per user, monthly)",1,420.0
+PO-26022,V007,Pull-up banner,2,1290.0
+PO-26022,V007,Branded notebooks (per 50),2,1750.0
+PO-26023,V004,Lunch platter (per head),3,145.0
+PO-26023,V004,Coffee and tea service (per head),5,38.0
+PO-26024,V001,Ballpoint pens (box),1,95.0
+PO-26024,V001,A4 paper (box of 5 reams),3,289.0
+PO-26025,V006,24-inch monitor,1,3299.0
+PO-26025,V006,Business laptop 14-inch,10,15900.0
+PO-26026,V003,Same-day courier (Gauteng),10,185.0
+PO-26026,V003,Overnight courier (national),3,240.0
+PO-26027,V008,"Guarding, day shift (monthly)",3,18500.0
+PO-26027,V008,Alarm response (monthly),1,650.0
+PO-26028,V005,Office cleaning (monthly),3,9800.0
+PO-26028,V005,Window cleaning (per visit),2,2600.0
+PO-26029,V002,Cloud storage 1 TB (monthly),1,310.0
+PO-26029,V002,"CRM licence (per user, monthly)",5,420.0
+PO-26030,V007,Pull-up banner,1,1290.0
+PO-26030,V007,Branded notebooks (per 50),1,1750.0
+PO-26031,V004,Lunch platter (per head),1,145.0
+PO-26031,V004,Coffee and tea service (per head),1,38.0
+PO-26032,V001,Ballpoint pens (box),3,95.0
+PO-26032,V001,Toner cartridge,5,1450.0
+PO-26033,V006,Docking station,5,2150.0
+PO-26033,V006,Business laptop 14-inch,3,15900.0
+PO-26034,V003,Same-day courier (Gauteng),5,185.0
+PO-26034,V003,Overnight courier (national),1,240.0
+PO-26036,V005,Office cleaning (monthly),1,9800.0
+PO-26036,V005,Window cleaning (per visit),3,2600.0
+PO-26037,V002,"CRM licence (per user, monthly)",2,420.0
+PO-26037,V002,Cloud storage 1 TB (monthly),10,310.0
+PO-26038,V007,Branded notebooks (per 50),10,1750.0
+PO-26038,V007,Pull-up banner,3,1290.0
+PO-26039,V004,Coffee and tea service (per head),5,38.0
+PO-26039,V004,Lunch platter (per head),10,145.0
+PO-26040,V001,Toner cartridge,5,1450.0
+PO-26040,V001,Ballpoint pens (box),2,95.0
+PO-26041,V006,Docking station,2,2150.0
+PO-26041,V006,Business laptop 14-inch,2,15900.0
+PO-26043,V008,Alarm response (monthly),3,650.0
+PO-26043,V008,"Guarding, day shift (monthly)",3,18500.0
+PO-26044,V005,Office cleaning (monthly),10,9800.0
+PO-26044,V005,Window cleaning (per visit),1,2600.0
+PO-26045,V002,"CRM licence (per user, monthly)",5,420.0
+PO-26045,V002,Cloud storage 1 TB (monthly),3,310.0
+PO-26046,V007,Pull-up banner,2,1290.0
+PO-26046,V007,Branded notebooks (per 50),2,1750.0
+PO-26047,V004,Coffee and tea service (per head),10,38.0
+PO-26047,V004,Lunch platter (per head),3,145.0
+PO-26049,V006,Docking station,10,2150.0
+PO-26049,V006,Business laptop 14-inch,3,15900.0
+PO-26050,V003,Overnight courier (national),10,240.0
+PO-26050,V003,Same-day courier (Gauteng),3,185.0

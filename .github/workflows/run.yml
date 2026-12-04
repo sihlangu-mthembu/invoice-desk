@@ -1,0 +1,29 @@
+name: run
+# Processes every invoice with Amazon Bedrock (no stored keys: GitHub's OIDC token is exchanged for a
+# short-lived AWS role that can only invoke Bedrock), scores the run, and commits the results.
+on:
+  workflow_dispatch:
+    inputs:
+      extractor: { type: choice, options: [bedrock, rules], default: bedrock }
+permissions:
+  id-token: write
+  contents: write
+jobs:
+  run:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: { python-version: "3.12" }
+      - run: pip install -q -r requirements.txt
+      - uses: aws-actions/configure-aws-credentials@v4
+        if: inputs.extractor == 'bedrock'
+        with:
+          role-to-assume: arn:aws:iam::024196520992:role/invoice-desk-github
+          aws-region: eu-north-1
+      - run: python run.py --extractor ${{ inputs.extractor }}
+      - run: python evaluate.py --extractor ${{ inputs.extractor }}
+      - name: Commit results
+        run: |
+          git config user.name "invoice-desk bot"; git config user.email "actions@users.noreply.github.com"
+          git add out; git diff --cached --quiet || { git commit -m "Run: ${{ inputs.extractor }}"; git push; }

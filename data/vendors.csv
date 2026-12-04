@@ -1,0 +1,9 @@
+vendor_id,name,category,vat_number,bank,account_number,payment_terms_days
+V001,Karoo Office Supplies (Pty) Ltd,Office supplies,4158813998,FNB,62845511023,60
+V002,Umoya Cloud Services (Pty) Ltd,Software licences,4987973091,Standard Bank,071234556,30
+V003,Blue Crane Logistics CC,Courier services,4417075364,Nedbank,1098776543,45
+V004,Mbali Catering Co.,Catering,4568151884,Capitec,1452368790,45
+V005,Fynbos Facilities Management,Cleaning services,4729405576,ABSA,4087766512,30
+V006,Highveld IT Hardware (Pty) Ltd,IT hardware,4698716897,FNB,62998812004,60
+V007,Ubuntu Print & Brand,Printing,4846978809,Standard Bank,072551908,30
+V008,Nkosi Security Services,Security services,4208196727,Nedbank,1177665432,30
