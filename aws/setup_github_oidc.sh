@@ -4,6 +4,8 @@
 # allowed only to invoke Bedrock models. Run in AWS CloudShell:  bash invoice-desk/aws/setup_github_oidc.sh
 set -euo pipefail
 REPO="sihlangu-mthembu/invoice-desk"
+# GitHub now puts owner and repo IDs in the token subject: repo:owner@ID/name@ID:ref:... Accept both forms.
+REPO_WITH_IDS="sihlangu-mthembu@214540732/invoice-desk@1483895629"
 ROLE=invoice-desk-github
 ACCOUNT=$(aws sts get-caller-identity --query Account --output text)
 PROVIDER="arn:aws:iam::$ACCOUNT:oidc-provider/token.actions.githubusercontent.com"
@@ -18,7 +20,7 @@ cat > /tmp/trust.json <<JSON
 {"Version": "2012-10-17", "Statement": [{"Effect": "Allow", "Principal": {"Federated": "$PROVIDER"},
   "Action": "sts:AssumeRoleWithWebIdentity",
   "Condition": {"StringEquals": {"token.actions.githubusercontent.com:aud": "sts.amazonaws.com"},
-                "StringLike": {"token.actions.githubusercontent.com:sub": "repo:$REPO:*"}}}]}
+                "StringLike": {"token.actions.githubusercontent.com:sub": ["repo:$REPO:*", "repo:$REPO_WITH_IDS:*"]}}}]}
 JSON
 cat > /tmp/policy.json <<'JSON'
 {"Version": "2012-10-17", "Statement": [{"Effect": "Allow",
@@ -33,6 +35,7 @@ else
 fi
 aws iam put-role-policy --role-name "$ROLE" --policy-name bedrock-invoke-only --policy-document file:///tmp/policy.json
 
+echo "Trust policy updated."
 echo "Testing that this account can call a Bedrock model ..."
 aws bedrock-runtime converse --region eu-north-1 --model-id eu.amazon.nova-lite-v1:0 \
   --messages '[{"role":"user","content":[{"text":"Reply with the word OK"}]}]' \
