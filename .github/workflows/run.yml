@@ -5,6 +5,7 @@ on:
   workflow_dispatch:
     inputs:
       extractor: { type: choice, options: [bedrock, rules], default: bedrock }
+      limit: { description: "0 = all invoices", default: "0" }
 permissions:
   id-token: write
   contents: write
@@ -21,9 +22,11 @@ jobs:
         with:
           role-to-assume: arn:aws:iam::024196520992:role/invoice-desk-github
           aws-region: eu-north-1
-      - run: python run.py --extractor ${{ inputs.extractor }}
+      - run: python run.py --extractor ${{ inputs.extractor }} --limit ${{ inputs.limit }}
       - run: python evaluate.py --extractor ${{ inputs.extractor }}
+        if: inputs.limit == '0'
       - name: Commit results
         run: |
           git config user.name "invoice-desk bot"; git config user.email "actions@users.noreply.github.com"
+          if [ "${{ inputs.limit }}" != "0" ]; then exit 0; fi
           git add out; git diff --cached --quiet || { git commit -m "Run: ${{ inputs.extractor }}"; git push; }

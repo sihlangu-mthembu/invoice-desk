@@ -34,7 +34,8 @@ def xero_rows(inv, vendor_terms):
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--extractor", choices=["bedrock", "rules"], default="bedrock")
-    ap.add_argument("--region", default="eu-north-1")
+    ap.add_argument("--region")
+    ap.add_argument("--limit", type=int, default=0, help="only the first N invoices (a quick probe)")
     ap.add_argument("--model")
     a = ap.parse_args()
     OUT.mkdir(exist_ok=True)
@@ -42,7 +43,8 @@ def main():
     vendors, pos, grns = read("vendors.csv"), read("purchase_orders.csv"), read("goods_received.csv")
     seen, results, xero, exceptions = [], [], [], []
     started = time.time()
-    for pdf in sorted((ROOT / "data" / "invoices").glob("*.pdf")):
+    pdfs = sorted((ROOT / "data" / "invoices").glob("*.pdf"))
+    for pdf in pdfs[: a.limit or None]:
         text = pdf_text(pdf)
         t0 = time.time()
         try:
@@ -69,8 +71,10 @@ def main():
         else:
             terms = next((v["payment_terms_days"] for v in vendors if _key(v["name"]) == _key(inv["supplier"])), 30)
             xero += xero_rows(inv, terms)
-        print(f"{pdf.name}: {', '.join(issues) or 'clean'} ({secs}s)", flush=True)
-    meta = {"extractor": a.extractor, "model": getattr(extract, "model", None), "region": a.region if a.extractor == "bedrock" else None,
+        print(f"{pdf.name}: {', '.join(issues) or 'clean'} ({secs}s){' ' + err if err else ''}", flush=True)
+        if err and a.extractor == "bedrock" and not getattr(extract, "model", None):
+            break  # no model works at all: stop instead of failing 50 times
+    meta = {"extractor": a.extractor, "model": getattr(extract, "model", None), "region": getattr(extract, "region", None), "model_attempts": getattr(extract, "tried", []),
             "invoices": len(results), "clean": len(results) - len(exceptions), "exceptions": len(exceptions),
             "seconds_total": round(time.time() - started, 1), "run_at": dt.datetime.now(dt.timezone.utc).isoformat(timespec="seconds")}
     (OUT / f"results_{a.extractor}.json").write_text(json.dumps({"meta": meta, "results": results}, indent=1), encoding="utf-8")

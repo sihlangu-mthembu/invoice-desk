@@ -3,11 +3,12 @@
   "extractor": "rules",
   "model": null,
   "region": null,
+  "model_attempts": [],
   "invoices": 50,
   "clean": 22,
   "exceptions": 28,
   "seconds_total": 0.1,
-  "run_at": "2026-12-04T18:57:09+00:00"
+  "run_at": "2026-12-04T19:18:53+00:00"
  },
  "results": [
   {

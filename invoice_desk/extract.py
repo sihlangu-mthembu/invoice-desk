@@ -25,7 +25,15 @@ if the invoice's own figures are wrong, copy them as printed.
 INVOICE TEXT:
 """
 
-MODELS = ["eu.amazon.nova-lite-v1:0", "amazon.nova-lite-v1:0", "eu.amazon.nova-micro-v1:0", "amazon.nova-micro-v1:0"]
+# (region, model id) pairs to try in order. New AWS accounts get small daily Bedrock quotas that differ by
+# model and region, so the first one that answers is used for the whole run.
+CANDIDATES = [
+    ("eu-north-1", "eu.amazon.nova-lite-v1:0"), ("eu-north-1", "eu.amazon.nova-micro-v1:0"),
+    ("us-east-1", "us.amazon.nova-lite-v1:0"), ("us-east-1", "amazon.nova-lite-v1:0"),
+    ("us-east-1", "us.amazon.nova-micro-v1:0"), ("us-east-1", "amazon.nova-micro-v1:0"),
+    ("us-east-1", "global.amazon.nova-2-lite-v1:0"), ("us-east-1", "us.amazon.nova-2-lite-v1:0"),
+    ("eu-west-1", "eu.amazon.nova-lite-v1:0"), ("us-west-2", "us.amazon.nova-lite-v1:0"),
+]
 
 
 def pdf_text(path) -> str:
@@ -56,26 +64,32 @@ def normalise(d: dict) -> dict:
 
 
 class BedrockExtractor:
-    def __init__(self, region: str, model: str | None = None):
+    def __init__(self, region: str | None = None, model: str | None = None):
         import boto3
-        self.client = boto3.client("bedrock-runtime", region_name=region)
-        self.models = [model] if model else MODELS
-        self.model = None
+        from botocore.config import Config
+        self._boto3, self._cfg = boto3, Config(retries={"max_attempts": 4, "mode": "adaptive"})
+        self.candidates = [(region or "eu-north-1", model)] if model else CANDIDATES
+        self.model = self.region = None
+        self.tried = []
+
+    def _ask(self, region, model, text):
+        client = self._boto3.client("bedrock-runtime", region_name=region, config=self._cfg)
+        r = client.converse(modelId=model, messages=[{"role": "user", "content": [{"text": PROMPT + text}]}],
+                            inferenceConfig={"maxTokens": 1200, "temperature": 0})
+        return r["output"]["message"]["content"][0]["text"]
 
     def __call__(self, text: str) -> dict:
-        last = None
-        for m in ([self.model] if self.model else self.models):
+        if self.model:
+            return normalise(parse_json(self._ask(self.region, self.model, text)))
+        for region, model in self.candidates:
             try:
-                r = self.client.converse(modelId=m, messages=[{"role": "user", "content": [{"text": PROMPT + text}]}],
-                                         inferenceConfig={"maxTokens": 1200, "temperature": 0})
-                self.model = m
-                reply = r["output"]["message"]["content"][0]["text"]
-                return normalise(parse_json(reply))
-            except Exception as e:  # try the next model id (availability differs by region/account)
-                last = e
-                if self.model:
-                    raise
-        raise RuntimeError(f"no Bedrock model worked: {last}")
+                reply = self._ask(region, model, text)
+            except Exception as e:  # not available or out of quota here: try the next one
+                self.tried.append(f"{region}/{model}: {type(e).__name__}: {str(e)[:120]}")
+                continue
+            self.region, self.model = region, model
+            return normalise(parse_json(reply))
+        raise RuntimeError("no Bedrock model answered: " + " | ".join(self.tried))
 
 
 DATE_PATTERNS = [("%d/%m/%Y", r"\d{2}/\d{2}/\d{4}"), ("%d %B %Y", r"\d{1,2} [A-Z][a-z]+ \d{4}"), ("%Y-%m-%d", r"\d{4}-\d{2}-\d{2}")]
