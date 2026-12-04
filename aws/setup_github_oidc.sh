@@ -34,7 +34,7 @@ fi
 aws iam put-role-policy --role-name "$ROLE" --policy-name bedrock-invoke-only --policy-document file:///tmp/policy.json
 
 echo "Testing that this account can call a Bedrock model ..."
-aws bedrock-runtime converse --region "${AWS_REGION:-eu-north-1}" --model-id eu.amazon.nova-lite-v1:0 \
+aws bedrock-runtime converse --region eu-north-1 --model-id eu.amazon.nova-lite-v1:0 \
   --messages '[{"role":"user","content":[{"text":"Reply with the word OK"}]}]' \
   --query 'output.message.content[0].text' --output text || echo "Bedrock test failed: send a screenshot"
 echo "DONE. Role for GitHub Actions: arn:aws:iam::$ACCOUNT:role/$ROLE"
