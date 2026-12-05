@@ -1,0 +1,1774 @@
+{
+ "meta": {
+  "extractor": "gemini",
+  "model": "gemini-3.1-flash-lite",
+  "region": "google",
+  "model_attempts": [],
+  "invoices": 50,
+  "clean": 22,
+  "exceptions": 28,
+  "seconds_total": 380.2,
+  "run_at": "2026-12-05T11:08:39+00:00"
+ },
+ "results": [
+  {
+   "file": "INV_001.pdf",
+   "supplier": "Highveld IT Hardware (Pty) Ltd",
+   "invoice_number": "06-75329",
+   "total": 11211.35,
+   "issues": [],
+   "unverified_fields": [],
+   "extract_seconds": 7.3,
+   "error": null,
+   "extracted": {
+    "supplier": "Highveld IT Hardware (Pty) Ltd",
+    "vat_number": "4698716897",
+    "invoice_number": "06-75329",
+    "invoice_date": "2026-11-02",
+    "po_number": "PO-26001",
+    "lines": [
+     {
+      "description": "24-inch monitor",
+      "quantity": 1.0,
+      "unit_price": 3299.0
+     },
+     {
+      "description": "Docking station",
+      "quantity": 3.0,
+      "unit_price": 2150.0
+     }
+    ],
+    "subtotal": 9749.0,
+    "vat": 1462.35,
+    "total": 11211.35,
+    "bank": "FNB",
+    "account_number": "62998812004"
+   }
+  },
+  {
+   "file": "INV_002.pdf",
+   "supplier": "BLUE CRANE LOGISTICS CC",
+   "invoice_number": "03-68903",
+   "total": 1615.75,
+   "issues": [
+    "INVALID_VAT_NUMBER"
+   ],
+   "unverified_fields": [],
+   "extract_seconds": 7.63,
+   "error": null,
+   "extracted": {
+    "supplier": "BLUE CRANE LOGISTICS CC",
+    "vat_number": "3417075364",
+    "invoice_number": "03-68903",
+    "invoice_date": "2026-11-03",
+    "po_number": "PO-26002",
+    "lines": [
+     {
+      "description": "Overnight courier (national)",
+      "quantity": 2.0,
+      "unit_price": 240.0
+     },
+     {
+      "description": "Same-day courier (Gauteng)",
+      "quantity": 5.0,
+      "unit_price": 185.0
+     }
+    ],
+    "subtotal": 1405.0,
+    "vat": 210.75,
+    "total": 1615.75,
+    "bank": "Nedbank",
+    "account_number": "1098776543"
+   }
+  },
+  {
+   "file": "INV_003.pdf",
+   "supplier": "Nkosi Security Services",
+   "invoice_number": "08-81642",
+   "total": 28203.75,
+   "issues": [
+    "PRICE_ABOVE_PO"
+   ],
+   "unverified_fields": [],
+   "extract_seconds": 38.19,
+   "error": null,
+   "extracted": {
+    "supplier": "Nkosi Security Services",
+    "vat_number": "4208196727",
+    "invoice_number": "08-81642",
+    "invoice_date": "2026-11-03",
+    "po_number": "PO-26003",
+    "lines": [
+     {
+      "description": "Guarding, day shift (monthly)",
+      "quantity": 1.0,
+      "unit_price": 21275.0
+     },
+     {
+      "description": "Alarm response (monthly)",
+      "quantity": 5.0,
+      "unit_price": 650.0
+     }
+    ],
+    "subtotal": 24525.0,
+    "vat": 3678.75,
+    "total": 28203.75,
+    "bank": "Nedbank",
+    "account_number": "1177665432"
+   }
+  },
+  {
+   "file": "INV_004.pdf",
+   "supplier": "Fynbos Facilities Management",
+   "invoice_number": "05-91405",
+   "total": 25530.0,
+   "issues": [],
+   "unverified_fields": [],
+   "extract_seconds": 7.04,
+   "error": null,
+   "extracted": {
+    "supplier": "Fynbos Facilities Management",
+    "vat_number": "4729405576",
+    "invoice_number": "05-91405",
+    "invoice_date": "2026-11-04",
+    "po_number": "PO-26004",
+    "lines": [
+     {
+      "description": "Office cleaning (monthly)",
+      "quantity": 2.0,
+      "unit_price": 9800.0
+     },
+     {
+      "description": "Window cleaning (per visit)",
+      "quantity": 1.0,
+      "unit_price": 2600.0
+     }
+    ],
+    "subtotal": 22200.0,
+    "vat": 3330.0,
+    "total": 25530.0,
+    "bank": "ABSA",
+    "account_number": "4087766512"
+   }
+  },
+  {
+   "file": "INV_005.pdf",
+   "supplier": "UMOYA CLOUD SERVICES (PTY) LTD",
+   "invoice_number": "02-51083",
+   "total": 2143.2,
+   "issues": [
+    "VAT_MATH"
+   ],
+   "unverified_fields": [],
+   "extract_seconds": 6.71,
+   "error": null,
+   "extracted": {
+    "supplier": "UMOYA CLOUD SERVICES (PTY) LTD",
+    "vat_number": "4987973091",
+    "invoice_number": "02-51083",
+    "invoice_date": "2026-11-04",
+    "po_number": "PO-26005",
+    "lines": [
+     {
+      "description": "CRM licence (per user, monthly)",
+      "quantity": 3.0,
+      "unit_price": 420.0
+     },
+     {
+      "description": "Cloud storage 1 TB (monthly)",
+      "quantity": 2.0,
+      "unit_price": 310.0
+     }
+    ],
+    "subtotal": 1880.0,
+    "vat": 263.2,
+    "total": 2143.2,
+    "bank": "Standard Bank",
+    "account_number": "071234556"
+   }
+  },
+  {
+   "file": "INV_006.pdf",
+   "supplier": "Ubuntu Print & Brand",
+   "invoice_number": "07-71994",
+   "total": 18860.0,
+   "issues": [],
+   "unverified_fields": [],
+   "extract_seconds": 6.2,
+   "error": null,
+   "extracted": {
+    "supplier": "Ubuntu Print & Brand",
+    "vat_number": "4846978809",
+    "invoice_number": "07-71994",
+    "invoice_date": "2026-11-05",
+    "po_number": "PO-26006",
+    "lines": [
+     {
+      "description": "Pull-up banner",
+      "quantity": 10.0,
+      "unit_price": 1290.0
+     },
+     {
+      "description": "Branded notebooks (per 50)",
+      "quantity": 2.0,
+      "unit_price": 1750.0
+     }
+    ],
+    "subtotal": 16400.0,
+    "vat": 2460.0,
+    "total": 18860.0,
+    "bank": "Standard Bank",
+    "account_number": "072551908"
+   }
+  },
+  {
+   "file": "INV_007.pdf",
+   "supplier": "Mbali Catering Co.",
+   "invoice_number": "04-35781",
+   "total": 376.88,
+   "issues": [
+    "VAT_NUMBER_MISMATCH",
+    "VAT_MATH"
+   ],
+   "unverified_fields": [],
+   "extract_seconds": 5.77,
+   "error": null,
+   "extracted": {
+    "supplier": "Mbali Catering Co.",
+    "vat_number": "4229486628",
+    "invoice_number": "04-35781",
+    "invoice_date": "2026-11-05",
+    "po_number": "PO-26007",
+    "lines": [
+     {
+      "description": "Lunch platter (per head)",
+      "quantity": 1.0,
+      "unit_price": 145.0
+     },
+     {
+      "description": "Coffee and tea service (per head)",
+      "quantity": 5.0,
+      "unit_price": 38.0
+     }
+    ],
+    "subtotal": 335.0,
+    "vat": 41.88,
+    "total": 376.88,
+    "bank": "Capitec",
+    "account_number": "1452368790"
+   }
+  },
+  {
+   "file": "INV_008.pdf",
+   "supplier": "KAROO OFFICE SUPPLIES (PTY) LTD",
+   "invoice_number": "01-19625",
+   "total": 3329.25,
+   "issues": [],
+   "unverified_fields": [],
+   "extract_seconds": 6.87,
+   "error": null,
+   "extracted": {
+    "supplier": "KAROO OFFICE SUPPLIES (PTY) LTD",
+    "vat_number": "4158813998",
+    "invoice_number": "01-19625",
+    "invoice_date": "2026-11-06",
+    "po_number": "PO-26008",
+    "lines": [
+     {
+      "description": "Toner cartridge",
+      "quantity": 1.0,
+      "unit_price": 1450.0
+     },
+     {
+      "description": "A4 paper (box of 5 reams)",
+      "quantity": 5.0,
+      "unit_price": 289.0
+     }
+    ],
+    "subtotal": 2895.0,
+    "vat": 434.25,
+    "total": 3329.25,
+    "bank": "FNB",
+    "account_number": "62845511023"
+   }
+  },
+  {
+   "file": "INV_009.pdf",
+   "supplier": "Highveld IT Hardware (Pty) Ltd",
+   "invoice_number": "06-76897",
+   "total": 63037.25,
+   "issues": [
+    "PRICE_ABOVE_PO"
+   ],
+   "unverified_fields": [],
+   "extract_seconds": 5.61,
+   "error": null,
+   "extracted": {
+    "supplier": "Highveld IT Hardware (Pty) Ltd",
+    "vat_number": "4698716897",
+    "invoice_number": "06-76897",
+    "invoice_date": "2026-11-06",
+    "po_number": "PO-26009",
+    "lines": [
+     {
+      "description": "Business laptop 14-inch",
+      "quantity": 3.0,
+      "unit_price": 17172.0
+     },
+     {
+      "description": "24-inch monitor",
+      "quantity": 1.0,
+      "unit_price": 3299.0
+     }
+    ],
+    "subtotal": 54815.0,
+    "vat": 8222.25,
+    "total": 63037.25,
+    "bank": "FNB",
+    "account_number": "62998812004"
+   }
+  },
+  {
+   "file": "INV_010.pdf",
+   "supplier": "Blue Crane Logistics CC",
+   "invoice_number": "03-25908",
+   "total": 1908.2,
+   "issues": [
+    "VAT_MATH"
+   ],
+   "unverified_fields": [],
+   "extract_seconds": 5.69,
+   "error": null,
+   "extracted": {
+    "supplier": "Blue Crane Logistics CC",
+    "vat_number": "4417075364",
+    "invoice_number": "03-25908",
+    "invoice_date": "2026-11-07",
+    "po_number": "PO-26010",
+    "lines": [
+     {
+      "description": "Overnight courier (national)",
+      "quantity": 3.0,
+      "unit_price": 240.0
+     },
+     {
+      "description": "Same-day courier (Gauteng)",
+      "quantity": 5.0,
+      "unit_price": 185.0
+     }
+    ],
+    "subtotal": 1645.0,
+    "vat": 263.2,
+    "total": 1908.2,
+    "bank": "Nedbank",
+    "account_number": "1098776543"
+   }
+  },
+  {
+   "file": "INV_011.pdf",
+   "supplier": "NKOSI SECURITY SERVICES",
+   "invoice_number": "08-32378",
+   "total": 220225.0,
+   "issues": [],
+   "unverified_fields": [],
+   "extract_seconds": 5.83,
+   "error": null,
+   "extracted": {
+    "supplier": "NKOSI SECURITY SERVICES",
+    "vat_number": "4208196727",
+    "invoice_number": "08-32378",
+    "invoice_date": "2026-11-07",
+    "po_number": "PO-26011",
+    "lines": [
+     {
+      "description": "Alarm response (monthly)",
+      "quantity": 10.0,
+      "unit_price": 650.0
+     },
+     {
+      "description": "Guarding, day shift (monthly)",
+      "quantity": 10.0,
+      "unit_price": 18500.0
+     }
+    ],
+    "subtotal": 191500.0,
+    "vat": 28725.0,
+    "total": 220225.0,
+    "bank": "Nedbank",
+    "account_number": "1177665432"
+   }
+  },
+  {
+   "file": "INV_012.pdf",
+   "supplier": "Fynbos Facilities Management",
+   "invoice_number": "05-70138",
+   "total": 93012.0,
+   "issues": [
+    "PRICE_ABOVE_PO"
+   ],
+   "unverified_fields": [],
+   "extract_seconds": 5.59,
+   "error": null,
+   "extracted": {
+    "supplier": "Fynbos Facilities Management",
+    "vat_number": "4729405576",
+    "invoice_number": "05-70138",
+    "invoice_date": "2026-11-08",
+    "po_number": "PO-26012",
+    "lines": [
+     {
+      "description": "Office cleaning (monthly)",
+      "quantity": 5.0,
+      "unit_price": 10976.0
+     },
+     {
+      "description": "Window cleaning (per visit)",
+      "quantity": 10.0,
+      "unit_price": 2600.0
+     }
+    ],
+    "subtotal": 80880.0,
+    "vat": 12132.0,
+    "total": 93012.0,
+    "bank": "ABSA",
+    "account_number": "4087766512"
+   }
+  },
+  {
+   "file": "INV_013.pdf",
+   "supplier": "Umoya Cloud Services (Pty) Ltd",
+   "invoice_number": "02-14476",
+   "total": 6612.5,
+   "issues": [
+    "NO_PO"
+   ],
+   "unverified_fields": [],
+   "extract_seconds": 7.0,
+   "error": null,
+   "extracted": {
+    "supplier": "Umoya Cloud Services (Pty) Ltd",
+    "vat_number": "4987973091",
+    "invoice_number": "02-14476",
+    "invoice_date": "2026-11-08",
+    "po_number": "",
+    "lines": [
+     {
+      "description": "CRM licence (per user, monthly)",
+      "quantity": 10.0,
+      "unit_price": 420.0
+     },
+     {
+      "description": "Cloud storage 1 TB (monthly)",
+      "quantity": 5.0,
+      "unit_price": 310.0
+     }
+    ],
+    "subtotal": 5750.0,
+    "vat": 862.5,
+    "total": 6612.5,
+    "bank": "Standard Bank",
+    "account_number": "071234556"
+   }
+  },
+  {
+   "file": "INV_014.pdf",
+   "supplier": "UBUNTU PRINT & BRAND",
+   "invoice_number": "07-16316",
+   "total": 16847.5,
+   "issues": [],
+   "unverified_fields": [],
+   "extract_seconds": 19.79,
+   "error": null,
+   "extracted": {
+    "supplier": "UBUNTU PRINT & BRAND",
+    "vat_number": "4846978809",
+    "invoice_number": "07-16316",
+    "invoice_date": "2026-11-09",
+    "po_number": "PO-26014",
+    "lines": [
+     {
+      "description": "Branded notebooks (per 50)",
+      "quantity": 1.0,
+      "unit_price": 1750.0
+     },
+     {
+      "description": "Pull-up banner",
+      "quantity": 10.0,
+      "unit_price": 1290.0
+     }
+    ],
+    "subtotal": 14650.0,
+    "vat": 2197.5,
+    "total": 16847.5,
+    "bank": "Standard Bank",
+    "account_number": "072551908"
+   }
+  },
+  {
+   "file": "INV_015.pdf",
+   "supplier": "Mbali Catering Co.",
+   "invoice_number": "04-26926",
+   "total": 385.25,
+   "issues": [
+    "NO_PO"
+   ],
+   "unverified_fields": [],
+   "extract_seconds": 5.59,
+   "error": null,
+   "extracted": {
+    "supplier": "Mbali Catering Co.",
+    "vat_number": "4568151884",
+    "invoice_number": "04-26926",
+    "invoice_date": "2026-11-09",
+    "po_number": "",
+    "lines": [
+     {
+      "description": "Coffee and tea service (per head)",
+      "quantity": 5.0,
+      "unit_price": 38.0
+     },
+     {
+      "description": "Lunch platter (per head)",
+      "quantity": 1.0,
+      "unit_price": 145.0
+     }
+    ],
+    "subtotal": 335.0,
+    "vat": 50.25,
+    "total": 385.25,
+    "bank": "Capitec",
+    "account_number": "1452368790"
+   }
+  },
+  {
+   "file": "INV_016.pdf",
+   "supplier": "Karoo Office Supplies (Pty) Ltd",
+   "invoice_number": "01-31022",
+   "total": 1757.2,
+   "issues": [],
+   "unverified_fields": [],
+   "extract_seconds": 27.2,
+   "error": null,
+   "extracted": {
+    "supplier": "Karoo Office Supplies (Pty) Ltd",
+    "vat_number": "4158813998",
+    "invoice_number": "01-31022",
+    "invoice_date": "2026-11-10",
+    "po_number": "PO-26016",
+    "lines": [
+     {
+      "description": "Ballpoint pens (box)",
+      "quantity": 10.0,
+      "unit_price": 95.0
+     },
+     {
+      "description": "A4 paper (box of 5 reams)",
+      "quantity": 2.0,
+      "unit_price": 289.0
+     }
+    ],
+    "subtotal": 1528.0,
+    "vat": 229.2,
+    "total": 1757.2,
+    "bank": "FNB",
+    "account_number": "62845511023"
+   }
+  },
+  {
+   "file": "INV_017.pdf",
+   "supplier": "UBUNTU PRINT & BRAND",
+   "invoice_number": "07-16316",
+   "total": 16847.5,
+   "issues": [
+    "DUPLICATE"
+   ],
+   "unverified_fields": [],
+   "extract_seconds": 5.55,
+   "error": null,
+   "extracted": {
+    "supplier": "UBUNTU PRINT & BRAND",
+    "vat_number": "4846978809",
+    "invoice_number": "07-16316",
+    "invoice_date": "2026-11-09",
+    "po_number": "PO-26014",
+    "lines": [
+     {
+      "description": "Branded notebooks (per 50)",
+      "quantity": 1.0,
+      "unit_price": 1750.0
+     },
+     {
+      "description": "Pull-up banner",
+      "quantity": 10.0,
+      "unit_price": 1290.0
+     }
+    ],
+    "subtotal": 14650.0,
+    "vat": 2197.5,
+    "total": 16847.5,
+    "bank": "Standard Bank",
+    "account_number": "072551908"
+   }
+  },
+  {
+   "file": "INV_018.pdf",
+   "supplier": "Blue Crane Logistics CC",
+   "invoice_number": "03-64275",
+   "total": 2018.25,
+   "issues": [
+    "INVALID_VAT_NUMBER"
+   ],
+   "unverified_fields": [],
+   "extract_seconds": 5.49,
+   "error": null,
+   "extracted": {
+    "supplier": "Blue Crane Logistics CC",
+    "vat_number": "44170753647",
+    "invoice_number": "03-64275",
+    "invoice_date": "2026-11-11",
+    "po_number": "PO-26018",
+    "lines": [
+     {
+      "description": "Same-day courier (Gauteng)",
+      "quantity": 3.0,
+      "unit_price": 185.0
+     },
+     {
+      "description": "Overnight courier (national)",
+      "quantity": 5.0,
+      "unit_price": 240.0
+     }
+    ],
+    "subtotal": 1755.0,
+    "vat": 263.25,
+    "total": 2018.25,
+    "bank": "Nedbank",
+    "account_number": "1098776543"
+   }
+  },
+  {
+   "file": "INV_019.pdf",
+   "supplier": "Nkosi Security Services",
+   "invoice_number": "08-32897",
+   "total": 107870.0,
+   "issues": [
+    "QTY_NOT_RECEIVED"
+   ],
+   "unverified_fields": [],
+   "extract_seconds": 6.19,
+   "error": null,
+   "extracted": {
+    "supplier": "Nkosi Security Services",
+    "vat_number": "4208196727",
+    "invoice_number": "08-32897",
+    "invoice_date": "2026-11-11",
+    "po_number": "PO-26019",
+    "lines": [
+     {
+      "description": "Guarding, day shift (monthly)",
+      "quantity": 5.0,
+      "unit_price": 18500.0
+     },
+     {
+      "description": "Alarm response (monthly)",
+      "quantity": 2.0,
+      "unit_price": 650.0
+     }
+    ],
+    "subtotal": 93800.0,
+    "vat": 14070.0,
+    "total": 107870.0,
+    "bank": "Nedbank",
+    "account_number": "1177665432"
+   }
+  },
+  {
+   "file": "INV_020.pdf",
+   "supplier": "FYNBOS FACILITIES MANAGEMENT",
+   "invoice_number": "05-33194",
+   "total": 73544.0,
+   "issues": [
+    "TOTAL_MATH",
+    "PRICE_ABOVE_PO"
+   ],
+   "unverified_fields": [],
+   "extract_seconds": 5.7,
+   "error": null,
+   "extracted": {
+    "supplier": "FYNBOS FACILITIES MANAGEMENT",
+    "vat_number": "4729405576",
+    "invoice_number": "05-33194",
+    "invoice_date": "2026-11-12",
+    "po_number": "PO-26020",
+    "lines": [
+     {
+      "description": "Window cleaning (per visit)",
+      "quantity": 5.0,
+      "unit_price": 2912.0
+     },
+     {
+      "description": "Office cleaning (monthly)",
+      "quantity": 5.0,
+      "unit_price": 9800.0
+     }
+    ],
+    "subtotal": 63560.0,
+    "vat": 9534.0,
+    "total": 73544.0,
+    "bank": "ABSA",
+    "account_number": "4087766512"
+   }
+  },
+  {
+   "file": "INV_021.pdf",
+   "supplier": "Umoya Cloud Services (Pty) Ltd",
+   "invoice_number": "02-79107",
+   "total": 2265.5,
+   "issues": [],
+   "unverified_fields": [],
+   "extract_seconds": 9.12,
+   "error": null,
+   "extracted": {
+    "supplier": "Umoya Cloud Services (Pty) Ltd",
+    "vat_number": "4987973091",
+    "invoice_number": "02-79107",
+    "invoice_date": "2026-11-12",
+    "po_number": "PO-26021",
+    "lines": [
+     {
+      "description": "Cloud storage 1 TB (monthly)",
+      "quantity": 5.0,
+      "unit_price": 310.0
+     },
+     {
+      "description": "CRM licence (per user, monthly)",
+      "quantity": 1.0,
+      "unit_price": 420.0
+     }
+    ],
+    "subtotal": 1970.0,
+    "vat": 295.5,
+    "total": 2265.5,
+    "bank": "Standard Bank",
+    "account_number": "071234556"
+   }
+  },
+  {
+   "file": "INV_022.pdf",
+   "supplier": "Ubuntu Print & Brand",
+   "invoice_number": "07-10643",
+   "total": 6992.0,
+   "issues": [],
+   "unverified_fields": [],
+   "extract_seconds": 5.82,
+   "error": null,
+   "extracted": {
+    "supplier": "Ubuntu Print & Brand",
+    "vat_number": "4846978809",
+    "invoice_number": "07-10643",
+    "invoice_date": "2026-11-13",
+    "po_number": "PO-26022",
+    "lines": [
+     {
+      "description": "Pull-up banner",
+      "quantity": 2.0,
+      "unit_price": 1290.0
+     },
+     {
+      "description": "Branded notebooks (per 50)",
+      "quantity": 2.0,
+      "unit_price": 1750.0
+     }
+    ],
+    "subtotal": 6080.0,
+    "vat": 912.0,
+    "total": 6992.0,
+    "bank": "Standard Bank",
+    "account_number": "072551908"
+   }
+  },
+  {
+   "file": "INV_023.pdf",
+   "supplier": "MBALI CATERING CO.",
+   "invoice_number": "04-81442",
+   "total": 718.75,
+   "issues": [],
+   "unverified_fields": [],
+   "extract_seconds": 5.77,
+   "error": null,
+   "extracted": {
+    "supplier": "MBALI CATERING CO.",
+    "vat_number": "4568151884",
+    "invoice_number": "04-81442",
+    "invoice_date": "2026-11-13",
+    "po_number": "PO-26023",
+    "lines": [
+     {
+      "description": "Lunch platter (per head)",
+      "quantity": 3.0,
+      "unit_price": 145.0
+     },
+     {
+      "description": "Coffee and tea service (per head)",
+      "quantity": 5.0,
+      "unit_price": 38.0
+     }
+    ],
+    "subtotal": 625.0,
+    "vat": 93.75,
+    "total": 718.75,
+    "bank": "Capitec",
+    "account_number": "1452368790"
+   }
+  },
+  {
+   "file": "INV_024.pdf",
+   "supplier": "Karoo Office Supplies (Pty) Ltd",
+   "invoice_number": "01-30546",
+   "total": 1106.3,
+   "issues": [],
+   "unverified_fields": [],
+   "extract_seconds": 6.09,
+   "error": null,
+   "extracted": {
+    "supplier": "Karoo Office Supplies (Pty) Ltd",
+    "vat_number": "4158813998",
+    "invoice_number": "01-30546",
+    "invoice_date": "2026-11-14",
+    "po_number": "PO-26024",
+    "lines": [
+     {
+      "description": "Ballpoint pens (box)",
+      "quantity": 1.0,
+      "unit_price": 95.0
+     },
+     {
+      "description": "A4 paper (box of 5 reams)",
+      "quantity": 3.0,
+      "unit_price": 289.0
+     }
+    ],
+    "subtotal": 962.0,
+    "vat": 144.3,
+    "total": 1106.3,
+    "bank": "FNB",
+    "account_number": "62845511023"
+   }
+  },
+  {
+   "file": "INV_025.pdf",
+   "supplier": "Highveld IT Hardware (Pty) Ltd",
+   "invoice_number": "06-46762",
+   "total": 186643.85,
+   "issues": [
+    "INVALID_VAT_NUMBER"
+   ],
+   "unverified_fields": [],
+   "extract_seconds": 5.78,
+   "error": null,
+   "extracted": {
+    "supplier": "Highveld IT Hardware (Pty) Ltd",
+    "vat_number": "46987168977",
+    "invoice_number": "06-46762",
+    "invoice_date": "2026-11-14",
+    "po_number": "PO-26025",
+    "lines": [
+     {
+      "description": "24-inch monitor",
+      "quantity": 1.0,
+      "unit_price": 3299.0
+     },
+     {
+      "description": "Business laptop 14-inch",
+      "quantity": 10.0,
+      "unit_price": 15900.0
+     }
+    ],
+    "subtotal": 162299.0,
+    "vat": 24344.85,
+    "total": 186643.85,
+    "bank": "FNB",
+    "account_number": "62998812004"
+   }
+  },
+  {
+   "file": "INV_026.pdf",
+   "supplier": "BLUE CRANE LOGISTICS CC",
+   "invoice_number": "03-97858",
+   "total": 2955.5,
+   "issues": [],
+   "unverified_fields": [],
+   "extract_seconds": 5.81,
+   "error": null,
+   "extracted": {
+    "supplier": "BLUE CRANE LOGISTICS CC",
+    "vat_number": "4417075364",
+    "invoice_number": "03-97858",
+    "invoice_date": "2026-11-15",
+    "po_number": "PO-26026",
+    "lines": [
+     {
+      "description": "Same-day courier (Gauteng)",
+      "quantity": 10.0,
+      "unit_price": 185.0
+     },
+     {
+      "description": "Overnight courier (national)",
+      "quantity": 3.0,
+      "unit_price": 240.0
+     }
+    ],
+    "subtotal": 2570.0,
+    "vat": 385.5,
+    "total": 2955.5,
+    "bank": "Nedbank",
+    "account_number": "1098776543"
+   }
+  },
+  {
+   "file": "INV_027.pdf",
+   "supplier": "Nkosi Security Services",
+   "invoice_number": "08-87084",
+   "total": 64572.5,
+   "issues": [
+    "BANK_DETAILS_CHANGED"
+   ],
+   "unverified_fields": [],
+   "extract_seconds": 5.99,
+   "error": null,
+   "extracted": {
+    "supplier": "Nkosi Security Services",
+    "vat_number": "4208196727",
+    "invoice_number": "08-87084",
+    "invoice_date": "2026-11-15",
+    "po_number": "PO-26027",
+    "lines": [
+     {
+      "description": "Guarding, day shift (monthly)",
+      "quantity": 3.0,
+      "unit_price": 18500.0
+     },
+     {
+      "description": "Alarm response (monthly)",
+      "quantity": 1.0,
+      "unit_price": 650.0
+     }
+    ],
+    "subtotal": 56150.0,
+    "vat": 8422.5,
+    "total": 64572.5,
+    "bank": "Nedbank",
+    "account_number": "6210521854"
+   }
+  },
+  {
+   "file": "INV_028.pdf",
+   "supplier": "Fynbos Facilities Management",
+   "invoice_number": "05-44191",
+   "total": 39790.0,
+   "issues": [],
+   "unverified_fields": [],
+   "extract_seconds": 5.62,
+   "error": null,
+   "extracted": {
+    "supplier": "Fynbos Facilities Management",
+    "vat_number": "4729405576",
+    "invoice_number": "05-44191",
+    "invoice_date": "2026-11-16",
+    "po_number": "PO-26028",
+    "lines": [
+     {
+      "description": "Office cleaning (monthly)",
+      "quantity": 3.0,
+      "unit_price": 9800.0
+     },
+     {
+      "description": "Window cleaning (per visit)",
+      "quantity": 2.0,
+      "unit_price": 2600.0
+     }
+    ],
+    "subtotal": 34600.0,
+    "vat": 5190.0,
+    "total": 39790.0,
+    "bank": "ABSA",
+    "account_number": "4087766512"
+   }
+  },
+  {
+   "file": "INV_029.pdf",
+   "supplier": "UMOYA CLOUD SERVICES (PTY) LTD",
+   "invoice_number": "02-43691",
+   "total": 2771.5,
+   "issues": [],
+   "unverified_fields": [],
+   "extract_seconds": 5.77,
+   "error": null,
+   "extracted": {
+    "supplier": "UMOYA CLOUD SERVICES (PTY) LTD",
+    "vat_number": "4987973091",
+    "invoice_number": "02-43691",
+    "invoice_date": "2026-11-16",
+    "po_number": "PO-26029",
+    "lines": [
+     {
+      "description": "Cloud storage 1 TB (monthly)",
+      "quantity": 1.0,
+      "unit_price": 310.0
+     },
+     {
+      "description": "CRM licence (per user, monthly)",
+      "quantity": 5.0,
+      "unit_price": 420.0
+     }
+    ],
+    "subtotal": 2410.0,
+    "vat": 361.5,
+    "total": 2771.5,
+    "bank": "Standard Bank",
+    "account_number": "071234556"
+   }
+  },
+  {
+   "file": "INV_030.pdf",
+   "supplier": "Ubuntu Print & Brand",
+   "invoice_number": "07-40831",
+   "total": 3496.0,
+   "issues": [],
+   "unverified_fields": [],
+   "extract_seconds": 5.71,
+   "error": null,
+   "extracted": {
+    "supplier": "Ubuntu Print & Brand",
+    "vat_number": "4846978809",
+    "invoice_number": "07-40831",
+    "invoice_date": "2026-11-17",
+    "po_number": "PO-26030",
+    "lines": [
+     {
+      "description": "Pull-up banner",
+      "quantity": 1.0,
+      "unit_price": 1290.0
+     },
+     {
+      "description": "Branded notebooks (per 50)",
+      "quantity": 1.0,
+      "unit_price": 1750.0
+     }
+    ],
+    "subtotal": 3040.0,
+    "vat": 456.0,
+    "total": 3496.0,
+    "bank": "Standard Bank",
+    "account_number": "072551908"
+   }
+  },
+  {
+   "file": "INV_031.pdf",
+   "supplier": "Mbali Catering Co.",
+   "invoice_number": "04-99892",
+   "total": 210.45,
+   "issues": [],
+   "unverified_fields": [],
+   "extract_seconds": 9.52,
+   "error": null,
+   "extracted": {
+    "supplier": "Mbali Catering Co.",
+    "vat_number": "4568151884",
+    "invoice_number": "04-99892",
+    "invoice_date": "2026-11-17",
+    "po_number": "PO-26031",
+    "lines": [
+     {
+      "description": "Lunch platter (per head)",
+      "quantity": 1.0,
+      "unit_price": 145.0
+     },
+     {
+      "description": "Coffee and tea service (per head)",
+      "quantity": 1.0,
+      "unit_price": 38.0
+     }
+    ],
+    "subtotal": 183.0,
+    "vat": 27.45,
+    "total": 210.45,
+    "bank": "Capitec",
+    "account_number": "1452368790"
+   }
+  },
+  {
+   "file": "INV_032.pdf",
+   "supplier": "KAROO OFFICE SUPPLIES (PTY) LTD",
+   "invoice_number": "01-89594",
+   "total": 8665.25,
+   "issues": [],
+   "unverified_fields": [],
+   "extract_seconds": 6.16,
+   "error": null,
+   "extracted": {
+    "supplier": "KAROO OFFICE SUPPLIES (PTY) LTD",
+    "vat_number": "4158813998",
+    "invoice_number": "01-89594",
+    "invoice_date": "2026-11-18",
+    "po_number": "PO-26032",
+    "lines": [
+     {
+      "description": "Ballpoint pens (box)",
+      "quantity": 3.0,
+      "unit_price": 95.0
+     },
+     {
+      "description": "Toner cartridge",
+      "quantity": 5.0,
+      "unit_price": 1450.0
+     }
+    ],
+    "subtotal": 7535.0,
+    "vat": 1130.25,
+    "total": 8665.25,
+    "bank": "FNB",
+    "account_number": "62845511023"
+   }
+  },
+  {
+   "file": "INV_033.pdf",
+   "supplier": "Highveld IT Hardware (Pty) Ltd",
+   "invoice_number": "06-89663",
+   "total": 67217.5,
+   "issues": [],
+   "unverified_fields": [],
+   "extract_seconds": 6.61,
+   "error": null,
+   "extracted": {
+    "supplier": "Highveld IT Hardware (Pty) Ltd",
+    "vat_number": "4698716897",
+    "invoice_number": "06-89663",
+    "invoice_date": "2026-11-18",
+    "po_number": "PO-26033",
+    "lines": [
+     {
+      "description": "Docking station",
+      "quantity": 5.0,
+      "unit_price": 2150.0
+     },
+     {
+      "description": "Business laptop 14-inch",
+      "quantity": 3.0,
+      "unit_price": 15900.0
+     }
+    ],
+    "subtotal": 58450.0,
+    "vat": 8767.5,
+    "total": 67217.5,
+    "bank": "FNB",
+    "account_number": "62998812004"
+   }
+  },
+  {
+   "file": "INV_034.pdf",
+   "supplier": "Blue Crane Logistics CC",
+   "invoice_number": "03-99976",
+   "total": 1339.75,
+   "issues": [],
+   "unverified_fields": [],
+   "extract_seconds": 6.51,
+   "error": null,
+   "extracted": {
+    "supplier": "Blue Crane Logistics CC",
+    "vat_number": "4417075364",
+    "invoice_number": "03-99976",
+    "invoice_date": "2026-11-19",
+    "po_number": "PO-26034",
+    "lines": [
+     {
+      "description": "Same-day courier (Gauteng)",
+      "quantity": 5.0,
+      "unit_price": 185.0
+     },
+     {
+      "description": "Overnight courier (national)",
+      "quantity": 1.0,
+      "unit_price": 240.0
+     }
+    ],
+    "subtotal": 1165.0,
+    "vat": 174.75,
+    "total": 1339.75,
+    "bank": "Nedbank",
+    "account_number": "1098776543"
+   }
+  },
+  {
+   "file": "INV_035.pdf",
+   "supplier": "NKOSI SECURITY SERVICES",
+   "invoice_number": "08-56703",
+   "total": 67562.5,
+   "issues": [
+    "NO_PO"
+   ],
+   "unverified_fields": [],
+   "extract_seconds": 6.61,
+   "error": null,
+   "extracted": {
+    "supplier": "NKOSI SECURITY SERVICES",
+    "vat_number": "4208196727",
+    "invoice_number": "08-56703",
+    "invoice_date": "2026-11-19",
+    "po_number": "",
+    "lines": [
+     {
+      "description": "Alarm response (monthly)",
+      "quantity": 5.0,
+      "unit_price": 650.0
+     },
+     {
+      "description": "Guarding, day shift (monthly)",
+      "quantity": 3.0,
+      "unit_price": 18500.0
+     }
+    ],
+    "subtotal": 58750.0,
+    "vat": 8812.5,
+    "total": 67562.5,
+    "bank": "Nedbank",
+    "account_number": "1177665432"
+   }
+  },
+  {
+   "file": "INV_036.pdf",
+   "supplier": "Fynbos Facilities Management",
+   "invoice_number": "05-35879",
+   "total": 20240.0,
+   "issues": [
+    "BANK_DETAILS_CHANGED"
+   ],
+   "unverified_fields": [],
+   "extract_seconds": 10.2,
+   "error": null,
+   "extracted": {
+    "supplier": "Fynbos Facilities Management",
+    "vat_number": "4729405576",
+    "invoice_number": "05-35879",
+    "invoice_date": "2026-11-20",
+    "po_number": "PO-26036",
+    "lines": [
+     {
+      "description": "Office cleaning (monthly)",
+      "quantity": 1.0,
+      "unit_price": 9800.0
+     },
+     {
+      "description": "Window cleaning (per visit)",
+      "quantity": 3.0,
+      "unit_price": 2600.0
+     }
+    ],
+    "subtotal": 17600.0,
+    "vat": 2640.0,
+    "total": 20240.0,
+    "bank": "ABSA",
+    "account_number": "5414659085"
+   }
+  },
+  {
+   "file": "INV_037.pdf",
+   "supplier": "Umoya Cloud Services (Pty) Ltd",
+   "invoice_number": "02-25503",
+   "total": 5014.0,
+   "issues": [
+    "QTY_NOT_RECEIVED"
+   ],
+   "unverified_fields": [],
+   "extract_seconds": 5.52,
+   "error": null,
+   "extracted": {
+    "supplier": "Umoya Cloud Services (Pty) Ltd",
+    "vat_number": "4987973091",
+    "invoice_number": "02-25503",
+    "invoice_date": "2026-11-20",
+    "po_number": "PO-26037",
+    "lines": [
+     {
+      "description": "CRM licence (per user, monthly)",
+      "quantity": 3.0,
+      "unit_price": 420.0
+     },
+     {
+      "description": "Cloud storage 1 TB (monthly)",
+      "quantity": 10.0,
+      "unit_price": 310.0
+     }
+    ],
+    "subtotal": 4360.0,
+    "vat": 654.0,
+    "total": 5014.0,
+    "bank": "Standard Bank",
+    "account_number": "071234556"
+   }
+  },
+  {
+   "file": "INV_038.pdf",
+   "supplier": "UBUNTU PRINT & BRAND",
+   "invoice_number": "07-94920",
+   "total": 25575.5,
+   "issues": [
+    "TOTAL_MATH"
+   ],
+   "unverified_fields": [],
+   "extract_seconds": 7.2,
+   "error": null,
+   "extracted": {
+    "supplier": "UBUNTU PRINT & BRAND",
+    "vat_number": "4846978809",
+    "invoice_number": "07-94920",
+    "invoice_date": "2026-11-21",
+    "po_number": "PO-26038",
+    "lines": [
+     {
+      "description": "Branded notebooks (per 50)",
+      "quantity": 10.0,
+      "unit_price": 1750.0
+     },
+     {
+      "description": "Pull-up banner",
+      "quantity": 3.0,
+      "unit_price": 1290.0
+     }
+    ],
+    "subtotal": 21370.0,
+    "vat": 3205.5,
+    "total": 25575.5,
+    "bank": "Standard Bank",
+    "account_number": "072551908"
+   }
+  },
+  {
+   "file": "INV_039.pdf",
+   "supplier": "Mbali Catering Co.",
+   "invoice_number": "04-56657",
+   "total": 1986.0,
+   "issues": [
+    "TOTAL_MATH"
+   ],
+   "unverified_fields": [],
+   "extract_seconds": 5.56,
+   "error": null,
+   "extracted": {
+    "supplier": "Mbali Catering Co.",
+    "vat_number": "4568151884",
+    "invoice_number": "04-56657",
+    "invoice_date": "2026-11-21",
+    "po_number": "PO-26039",
+    "lines": [
+     {
+      "description": "Coffee and tea service (per head)",
+      "quantity": 5.0,
+      "unit_price": 38.0
+     },
+     {
+      "description": "Lunch platter (per head)",
+      "quantity": 10.0,
+      "unit_price": 145.0
+     }
+    ],
+    "subtotal": 1640.0,
+    "vat": 246.0,
+    "total": 1986.0,
+    "bank": "Capitec",
+    "account_number": "1452368790"
+   }
+  },
+  {
+   "file": "INV_040.pdf",
+   "supplier": "Karoo Office Supplies (Pty) Ltd",
+   "invoice_number": "01-65179",
+   "total": 8556.0,
+   "issues": [],
+   "unverified_fields": [],
+   "extract_seconds": 6.02,
+   "error": null,
+   "extracted": {
+    "supplier": "Karoo Office Supplies (Pty) Ltd",
+    "vat_number": "4158813998",
+    "invoice_number": "01-65179",
+    "invoice_date": "2026-11-22",
+    "po_number": "PO-26040",
+    "lines": [
+     {
+      "description": "Toner cartridge",
+      "quantity": 5.0,
+      "unit_price": 1450.0
+     },
+     {
+      "description": "Ballpoint pens (box)",
+      "quantity": 2.0,
+      "unit_price": 95.0
+     }
+    ],
+    "subtotal": 7440.0,
+    "vat": 1116.0,
+    "total": 8556.0,
+    "bank": "FNB",
+    "account_number": "62845511023"
+   }
+  },
+  {
+   "file": "INV_041.pdf",
+   "supplier": "HIGHVELD IT HARDWARE (PTY) LTD",
+   "invoice_number": "06-12175",
+   "total": 41515.0,
+   "issues": [
+    "VAT_NUMBER_MISMATCH"
+   ],
+   "unverified_fields": [],
+   "extract_seconds": 5.89,
+   "error": null,
+   "extracted": {
+    "supplier": "HIGHVELD IT HARDWARE (PTY) LTD",
+    "vat_number": "4808864230",
+    "invoice_number": "06-12175",
+    "invoice_date": "2026-11-22",
+    "po_number": "PO-26041",
+    "lines": [
+     {
+      "description": "Docking station",
+      "quantity": 2.0,
+      "unit_price": 2150.0
+     },
+     {
+      "description": "Business laptop 14-inch",
+      "quantity": 2.0,
+      "unit_price": 15900.0
+     }
+    ],
+    "subtotal": 36100.0,
+    "vat": 5415.0,
+    "total": 41515.0,
+    "bank": "FNB",
+    "account_number": "62998812004"
+   }
+  },
+  {
+   "file": "INV_042.pdf",
+   "supplier": "Ubuntu Print & Brand",
+   "invoice_number": "07-10643",
+   "total": 6992.0,
+   "issues": [
+    "DUPLICATE"
+   ],
+   "unverified_fields": [],
+   "extract_seconds": 5.6,
+   "error": null,
+   "extracted": {
+    "supplier": "Ubuntu Print & Brand",
+    "vat_number": "4846978809",
+    "invoice_number": "07-10643",
+    "invoice_date": "2026-11-13",
+    "po_number": "PO-26022",
+    "lines": [
+     {
+      "description": "Pull-up banner",
+      "quantity": 2.0,
+      "unit_price": 1290.0
+     },
+     {
+      "description": "Branded notebooks (per 50)",
+      "quantity": 2.0,
+      "unit_price": 1750.0
+     }
+    ],
+    "subtotal": 6080.0,
+    "vat": 912.0,
+    "total": 6992.0,
+    "bank": "Standard Bank",
+    "account_number": "072551908"
+   }
+  },
+  {
+   "file": "INV_043.pdf",
+   "supplier": "Nkosi Security Services",
+   "invoice_number": "08-28174",
+   "total": 66067.5,
+   "issues": [],
+   "unverified_fields": [],
+   "extract_seconds": 5.7,
+   "error": null,
+   "extracted": {
+    "supplier": "Nkosi Security Services",
+    "vat_number": "4208196727",
+    "invoice_number": "08-28174",
+    "invoice_date": "2026-11-23",
+    "po_number": "PO-26043",
+    "lines": [
+     {
+      "description": "Alarm response (monthly)",
+      "quantity": 3.0,
+      "unit_price": 650.0
+     },
+     {
+      "description": "Guarding, day shift (monthly)",
+      "quantity": 3.0,
+      "unit_price": 18500.0
+     }
+    ],
+    "subtotal": 57450.0,
+    "vat": 8617.5,
+    "total": 66067.5,
+    "bank": "Nedbank",
+    "account_number": "1177665432"
+   }
+  },
+  {
+   "file": "INV_044.pdf",
+   "supplier": "FYNBOS FACILITIES MANAGEMENT",
+   "invoice_number": "05-17641",
+   "total": 115690.0,
+   "issues": [
+    "VAT_NUMBER_MISMATCH"
+   ],
+   "unverified_fields": [],
+   "extract_seconds": 5.58,
+   "error": null,
+   "extracted": {
+    "supplier": "FYNBOS FACILITIES MANAGEMENT",
+    "vat_number": "4845850037",
+    "invoice_number": "05-17641",
+    "invoice_date": "2026-11-24",
+    "po_number": "PO-26044",
+    "lines": [
+     {
+      "description": "Office cleaning (monthly)",
+      "quantity": 10.0,
+      "unit_price": 9800.0
+     },
+     {
+      "description": "Window cleaning (per visit)",
+      "quantity": 1.0,
+      "unit_price": 2600.0
+     }
+    ],
+    "subtotal": 100600.0,
+    "vat": 15090.0,
+    "total": 115690.0,
+    "bank": "ABSA",
+    "account_number": "4087766512"
+   }
+  },
+  {
+   "file": "INV_045.pdf",
+   "supplier": "Umoya Cloud Services (Pty) Ltd",
+   "invoice_number": "02-81931",
+   "total": 3484.5,
+   "issues": [
+    "BANK_DETAILS_CHANGED"
+   ],
+   "unverified_fields": [],
+   "extract_seconds": 5.62,
+   "error": null,
+   "extracted": {
+    "supplier": "Umoya Cloud Services (Pty) Ltd",
+    "vat_number": "4987973091",
+    "invoice_number": "02-81931",
+    "invoice_date": "2026-11-24",
+    "po_number": "PO-26045",
+    "lines": [
+     {
+      "description": "CRM licence (per user, monthly)",
+      "quantity": 5.0,
+      "unit_price": 420.0
+     },
+     {
+      "description": "Cloud storage 1 TB (monthly)",
+      "quantity": 3.0,
+      "unit_price": 310.0
+     }
+    ],
+    "subtotal": 3030.0,
+    "vat": 454.5,
+    "total": 3484.5,
+    "bank": "Standard Bank",
+    "account_number": "384535577"
+   }
+  },
+  {
+   "file": "INV_046.pdf",
+   "supplier": "Ubuntu Print & Brand",
+   "invoice_number": "07-21037",
+   "total": 6992.0,
+   "issues": [
+    "VAT_NUMBER_MISMATCH"
+   ],
+   "unverified_fields": [],
+   "extract_seconds": 5.52,
+   "error": null,
+   "extracted": {
+    "supplier": "Ubuntu Print & Brand",
+    "vat_number": "4627058602",
+    "invoice_number": "07-21037",
+    "invoice_date": "2026-11-25",
+    "po_number": "PO-26046",
+    "lines": [
+     {
+      "description": "Pull-up banner",
+      "quantity": 2.0,
+      "unit_price": 1290.0
+     },
+     {
+      "description": "Branded notebooks (per 50)",
+      "quantity": 2.0,
+      "unit_price": 1750.0
+     }
+    ],
+    "subtotal": 6080.0,
+    "vat": 912.0,
+    "total": 6992.0,
+    "bank": "Standard Bank",
+    "account_number": "072551908"
+   }
+  },
+  {
+   "file": "INV_047.pdf",
+   "supplier": "MBALI CATERING CO.",
+   "invoice_number": "04-23205",
+   "total": 980.95,
+   "issues": [
+    "QTY_NOT_RECEIVED"
+   ],
+   "unverified_fields": [],
+   "extract_seconds": 5.77,
+   "error": null,
+   "extracted": {
+    "supplier": "MBALI CATERING CO.",
+    "vat_number": "4568151884",
+    "invoice_number": "04-23205",
+    "invoice_date": "2026-11-25",
+    "po_number": "PO-26047",
+    "lines": [
+     {
+      "description": "Coffee and tea service (per head)",
+      "quantity": 11.0,
+      "unit_price": 38.0
+     },
+     {
+      "description": "Lunch platter (per head)",
+      "quantity": 3.0,
+      "unit_price": 145.0
+     }
+    ],
+    "subtotal": 853.0,
+    "vat": 127.95,
+    "total": 980.95,
+    "bank": "Capitec",
+    "account_number": "1452368790"
+   }
+  },
+  {
+   "file": "INV_048.pdf",
+   "supplier": "Highveld IT Hardware (Pty) Ltd",
+   "invoice_number": "06-75329",
+   "total": 11211.35,
+   "issues": [
+    "DUPLICATE"
+   ],
+   "unverified_fields": [],
+   "extract_seconds": 6.05,
+   "error": null,
+   "extracted": {
+    "supplier": "Highveld IT Hardware (Pty) Ltd",
+    "vat_number": "4698716897",
+    "invoice_number": "06-75329",
+    "invoice_date": "2026-11-02",
+    "po_number": "PO-26001",
+    "lines": [
+     {
+      "description": "24-inch monitor",
+      "quantity": 1.0,
+      "unit_price": 3299.0
+     },
+     {
+      "description": "Docking station",
+      "quantity": 3.0,
+      "unit_price": 2150.0
+     }
+    ],
+    "subtotal": 9749.0,
+    "vat": 1462.35,
+    "total": 11211.35,
+    "bank": "FNB",
+    "account_number": "62998812004"
+   }
+  },
+  {
+   "file": "INV_049.pdf",
+   "supplier": "Highveld IT Hardware (Pty) Ltd",
+   "invoice_number": "06-28598",
+   "total": 77850.0,
+   "issues": [
+    "VAT_NUMBER_MISMATCH",
+    "VAT_MATH"
+   ],
+   "unverified_fields": [],
+   "extract_seconds": 6.56,
+   "error": null,
+   "extracted": {
+    "supplier": "Highveld IT Hardware (Pty) Ltd",
+    "vat_number": "4066882811",
+    "invoice_number": "06-28598",
+    "invoice_date": "2026-11-26",
+    "po_number": "PO-26049",
+    "lines": [
+     {
+      "description": "Docking station",
+      "quantity": 10.0,
+      "unit_price": 2150.0
+     },
+     {
+      "description": "Business laptop 14-inch",
+      "quantity": 3.0,
+      "unit_price": 15900.0
+     }
+    ],
+    "subtotal": 69200.0,
+    "vat": 8650.0,
+    "total": 77850.0,
+    "bank": "FNB",
+    "account_number": "62998812004"
+   }
+  },
+  {
+   "file": "INV_050.pdf",
+   "supplier": "BLUE CRANE LOGISTICS CC",
+   "invoice_number": "03-50687",
+   "total": 3398.25,
+   "issues": [],
+   "unverified_fields": [],
+   "extract_seconds": 5.46,
+   "error": null,
+   "extracted": {
+    "supplier": "BLUE CRANE LOGISTICS CC",
+    "vat_number": "4417075364",
+    "invoice_number": "03-50687",
+    "invoice_date": "2026-11-27",
+    "po_number": "PO-26050",
+    "lines": [
+     {
+      "description": "Overnight courier (national)",
+      "quantity": 10.0,
+      "unit_price": 240.0
+     },
+     {
+      "description": "Same-day courier (Gauteng)",
+      "quantity": 3.0,
+      "unit_price": 185.0
+     }
+    ],
+    "subtotal": 2955.0,
+    "vat": 443.25,
+    "total": 3398.25,
+    "bank": "Nedbank",
+    "account_number": "1098776543"
+   }
+  }
+ ]
+}

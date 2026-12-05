@@ -1,0 +1,45 @@
+*ContactName,*InvoiceNumber,*InvoiceDate,*DueDate,Description,*Quantity,*UnitAmount,*AccountCode,*TaxType,Currency,Reference
+Highveld IT Hardware (Pty) Ltd,06-75329,2026-11-02,2027-01-01,24-inch monitor,1.0,3299.00,400,15% (VAT on Expenses),ZAR,PO-26001
+Highveld IT Hardware (Pty) Ltd,06-75329,2026-11-02,2027-01-01,Docking station,3.0,2150.00,400,15% (VAT on Expenses),ZAR,PO-26001
+Fynbos Facilities Management,05-91405,2026-11-04,2026-12-04,Office cleaning (monthly),2.0,9800.00,400,15% (VAT on Expenses),ZAR,PO-26004
+Fynbos Facilities Management,05-91405,2026-11-04,2026-12-04,Window cleaning (per visit),1.0,2600.00,400,15% (VAT on Expenses),ZAR,PO-26004
+Ubuntu Print & Brand,07-71994,2026-11-05,2026-12-05,Pull-up banner,10.0,1290.00,400,15% (VAT on Expenses),ZAR,PO-26006
+Ubuntu Print & Brand,07-71994,2026-11-05,2026-12-05,Branded notebooks (per 50),2.0,1750.00,400,15% (VAT on Expenses),ZAR,PO-26006
+KAROO OFFICE SUPPLIES (PTY) LTD,01-19625,2026-11-06,2027-01-05,Toner cartridge,1.0,1450.00,400,15% (VAT on Expenses),ZAR,PO-26008
+KAROO OFFICE SUPPLIES (PTY) LTD,01-19625,2026-11-06,2027-01-05,A4 paper (box of 5 reams),5.0,289.00,400,15% (VAT on Expenses),ZAR,PO-26008
+NKOSI SECURITY SERVICES,08-32378,2026-11-07,2026-12-07,Alarm response (monthly),10.0,650.00,400,15% (VAT on Expenses),ZAR,PO-26011
+NKOSI SECURITY SERVICES,08-32378,2026-11-07,2026-12-07,"Guarding, day shift (monthly)",10.0,18500.00,400,15% (VAT on Expenses),ZAR,PO-26011
+UBUNTU PRINT & BRAND,07-16316,2026-11-09,2026-12-09,Branded notebooks (per 50),1.0,1750.00,400,15% (VAT on Expenses),ZAR,PO-26014
+UBUNTU PRINT & BRAND,07-16316,2026-11-09,2026-12-09,Pull-up banner,10.0,1290.00,400,15% (VAT on Expenses),ZAR,PO-26014
+Karoo Office Supplies (Pty) Ltd,01-31022,2026-11-10,2027-01-09,Ballpoint pens (box),10.0,95.00,400,15% (VAT on Expenses),ZAR,PO-26016
+Karoo Office Supplies (Pty) Ltd,01-31022,2026-11-10,2027-01-09,A4 paper (box of 5 reams),2.0,289.00,400,15% (VAT on Expenses),ZAR,PO-26016
+Umoya Cloud Services (Pty) Ltd,02-79107,2026-11-12,2026-12-12,Cloud storage 1 TB (monthly),5.0,310.00,400,15% (VAT on Expenses),ZAR,PO-26021
+Umoya Cloud Services (Pty) Ltd,02-79107,2026-11-12,2026-12-12,"CRM licence (per user, monthly)",1.0,420.00,400,15% (VAT on Expenses),ZAR,PO-26021
+Ubuntu Print & Brand,07-10643,2026-11-13,2026-12-13,Pull-up banner,2.0,1290.00,400,15% (VAT on Expenses),ZAR,PO-26022
+Ubuntu Print & Brand,07-10643,2026-11-13,2026-12-13,Branded notebooks (per 50),2.0,1750.00,400,15% (VAT on Expenses),ZAR,PO-26022
+MBALI CATERING CO.,04-81442,2026-11-13,2026-12-28,Lunch platter (per head),3.0,145.00,400,15% (VAT on Expenses),ZAR,PO-26023
+MBALI CATERING CO.,04-81442,2026-11-13,2026-12-28,Coffee and tea service (per head),5.0,38.00,400,15% (VAT on Expenses),ZAR,PO-26023
+Karoo Office Supplies (Pty) Ltd,01-30546,2026-11-14,2027-01-13,Ballpoint pens (box),1.0,95.00,400,15% (VAT on Expenses),ZAR,PO-26024
+Karoo Office Supplies (Pty) Ltd,01-30546,2026-11-14,2027-01-13,A4 paper (box of 5 reams),3.0,289.00,400,15% (VAT on Expenses),ZAR,PO-26024
+BLUE CRANE LOGISTICS CC,03-97858,2026-11-15,2026-12-30,Same-day courier (Gauteng),10.0,185.00,400,15% (VAT on Expenses),ZAR,PO-26026
+BLUE CRANE LOGISTICS CC,03-97858,2026-11-15,2026-12-30,Overnight courier (national),3.0,240.00,400,15% (VAT on Expenses),ZAR,PO-26026
+Fynbos Facilities Management,05-44191,2026-11-16,2026-12-16,Office cleaning (monthly),3.0,9800.00,400,15% (VAT on Expenses),ZAR,PO-26028
+Fynbos Facilities Management,05-44191,2026-11-16,2026-12-16,Window cleaning (per visit),2.0,2600.00,400,15% (VAT on Expenses),ZAR,PO-26028
+UMOYA CLOUD SERVICES (PTY) LTD,02-43691,2026-11-16,2026-12-16,Cloud storage 1 TB (monthly),1.0,310.00,400,15% (VAT on Expenses),ZAR,PO-26029
+UMOYA CLOUD SERVICES (PTY) LTD,02-43691,2026-11-16,2026-12-16,"CRM licence (per user, monthly)",5.0,420.00,400,15% (VAT on Expenses),ZAR,PO-26029
+Ubuntu Print & Brand,07-40831,2026-11-17,2026-12-17,Pull-up banner,1.0,1290.00,400,15% (VAT on Expenses),ZAR,PO-26030
+Ubuntu Print & Brand,07-40831,2026-11-17,2026-12-17,Branded notebooks (per 50),1.0,1750.00,400,15% (VAT on Expenses),ZAR,PO-26030
+Mbali Catering Co.,04-99892,2026-11-17,2027-01-01,Lunch platter (per head),1.0,145.00,400,15% (VAT on Expenses),ZAR,PO-26031
+Mbali Catering Co.,04-99892,2026-11-17,2027-01-01,Coffee and tea service (per head),1.0,38.00,400,15% (VAT on Expenses),ZAR,PO-26031
+KAROO OFFICE SUPPLIES (PTY) LTD,01-89594,2026-11-18,2027-01-17,Ballpoint pens (box),3.0,95.00,400,15% (VAT on Expenses),ZAR,PO-26032
+KAROO OFFICE SUPPLIES (PTY) LTD,01-89594,2026-11-18,2027-01-17,Toner cartridge,5.0,1450.00,400,15% (VAT on Expenses),ZAR,PO-26032
+Highveld IT Hardware (Pty) Ltd,06-89663,2026-11-18,2027-01-17,Docking station,5.0,2150.00,400,15% (VAT on Expenses),ZAR,PO-26033
+Highveld IT Hardware (Pty) Ltd,06-89663,2026-11-18,2027-01-17,Business laptop 14-inch,3.0,15900.00,400,15% (VAT on Expenses),ZAR,PO-26033
+Blue Crane Logistics CC,03-99976,2026-11-19,2027-01-03,Same-day courier (Gauteng),5.0,185.00,400,15% (VAT on Expenses),ZAR,PO-26034
+Blue Crane Logistics CC,03-99976,2026-11-19,2027-01-03,Overnight courier (national),1.0,240.00,400,15% (VAT on Expenses),ZAR,PO-26034
+Karoo Office Supplies (Pty) Ltd,01-65179,2026-11-22,2027-01-21,Toner cartridge,5.0,1450.00,400,15% (VAT on Expenses),ZAR,PO-26040
+Karoo Office Supplies (Pty) Ltd,01-65179,2026-11-22,2027-01-21,Ballpoint pens (box),2.0,95.00,400,15% (VAT on Expenses),ZAR,PO-26040
+Nkosi Security Services,08-28174,2026-11-23,2026-12-23,Alarm response (monthly),3.0,650.00,400,15% (VAT on Expenses),ZAR,PO-26043
+Nkosi Security Services,08-28174,2026-11-23,2026-12-23,"Guarding, day shift (monthly)",3.0,18500.00,400,15% (VAT on Expenses),ZAR,PO-26043
+BLUE CRANE LOGISTICS CC,03-50687,2026-11-27,2027-01-11,Overnight courier (national),10.0,240.00,400,15% (VAT on Expenses),ZAR,PO-26050
+BLUE CRANE LOGISTICS CC,03-50687,2026-11-27,2027-01-11,Same-day courier (Gauteng),3.0,185.00,400,15% (VAT on Expenses),ZAR,PO-26050
