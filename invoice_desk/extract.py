@@ -92,6 +92,32 @@ class BedrockExtractor:
         raise RuntimeError("no Bedrock model answered: " + " | ".join(self.tried))
 
 
+class GeminiExtractor:
+    """Same prompt and output as BedrockExtractor, on Google's Gemini API (key in GEMINI_API_KEY)."""
+
+    def __init__(self, model: str | None = None):
+        import os
+        self.model = model or os.environ.get("GEMINI_MODEL", "gemini-3.1-flash-lite")
+        self.region = "google"
+        self.key = os.environ["GEMINI_API_KEY"]
+
+    def __call__(self, text: str) -> dict:
+        import time
+        import requests
+        body = {"contents": [{"role": "user", "parts": [{"text": PROMPT + text}]}],
+                "generationConfig": {"temperature": 0, "maxOutputTokens": 1200, "responseMimeType": "application/json"}}
+        url = f"https://generativelanguage.googleapis.com/v1beta/models/{self.model}:generateContent"
+        for attempt in range(6):
+            r = requests.post(url, headers={"x-goog-api-key": self.key}, json=body, timeout=120)
+            if r.status_code == 429 or r.status_code >= 500:
+                time.sleep(min(120, 10 * 2 ** attempt)); continue
+            r.raise_for_status()
+            parts = r.json()["candidates"][0]["content"]["parts"]
+            time.sleep(4.5)  # stay inside the free tier's per-minute limit
+            return normalise(parse_json("".join(p.get("text", "") for p in parts)))
+        raise RuntimeError("Gemini: too many retries")
+
+
 DATE_PATTERNS = [("%d/%m/%Y", r"\d{2}/\d{2}/\d{4}"), ("%d %B %Y", r"\d{1,2} [A-Z][a-z]+ \d{4}"), ("%Y-%m-%d", r"\d{4}-\d{2}-\d{2}")]
 
 

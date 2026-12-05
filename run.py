@@ -15,7 +15,7 @@ import pathlib
 import time
 
 from invoice_desk.checks import REASONS, _key, check
-from invoice_desk.extract import BedrockExtractor, pdf_text, rules_extract, verify_grounding
+from invoice_desk.extract import BedrockExtractor, GeminiExtractor, pdf_text, rules_extract, verify_grounding
 
 ROOT = pathlib.Path(__file__).resolve().parent
 OUT = ROOT / "out"
@@ -33,13 +33,14 @@ def xero_rows(inv, vendor_terms):
 
 def main():
     ap = argparse.ArgumentParser()
-    ap.add_argument("--extractor", choices=["bedrock", "rules"], default="bedrock")
+    ap.add_argument("--extractor", choices=["bedrock", "gemini", "rules"], default="bedrock")
     ap.add_argument("--region")
     ap.add_argument("--limit", type=int, default=0, help="only the first N invoices (a quick probe)")
     ap.add_argument("--model")
     a = ap.parse_args()
     OUT.mkdir(exist_ok=True)
-    extract = BedrockExtractor(a.region, a.model) if a.extractor == "bedrock" else rules_extract
+    extract = {"bedrock": lambda: BedrockExtractor(a.region, a.model), "gemini": lambda: GeminiExtractor(a.model),
+               "rules": lambda: rules_extract}[a.extractor]()
     vendors, pos, grns = read("vendors.csv"), read("purchase_orders.csv"), read("goods_received.csv")
     seen, results, xero, exceptions = [], [], [], []
     started = time.time()

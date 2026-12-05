@@ -4,7 +4,7 @@ name: run
 on:
   workflow_dispatch:
     inputs:
-      extractor: { type: choice, options: [bedrock, rules], default: bedrock }
+      extractor: { type: choice, options: [bedrock, gemini, rules], default: bedrock }
       limit: { description: "0 = all invoices", default: "0" }
 permissions:
   id-token: write
@@ -23,6 +23,8 @@ jobs:
           role-to-assume: arn:aws:iam::024196520992:role/invoice-desk-github
           aws-region: eu-north-1
       - run: python run.py --extractor ${{ inputs.extractor }} --limit ${{ inputs.limit }}
+        env:
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
       - run: python evaluate.py --extractor ${{ inputs.extractor }}
         if: inputs.limit == '0'
       - name: Commit results

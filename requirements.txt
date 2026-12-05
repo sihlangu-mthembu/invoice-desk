@@ -1,3 +1,4 @@
 pypdf>=4
 reportlab>=4
 boto3>=1.34
+requests>=2.31
