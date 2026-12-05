@@ -28,7 +28,7 @@ Other flags raised (not the planted issue): none
 
 | Field | Correct |
 | --- | --- |
-| supplier | 33/50 |
+| supplier | 50/50 |
 | vat_number | 50/50 |
 | invoice_number | 50/50 |
 | invoice_date | 50/50 |

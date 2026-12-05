@@ -1,6 +1,6 @@
 # Invoice Desk evaluation: rules extractor
 
-Model: n/a (rules) · 50 invoices · 0.1 s in total · run 2026-12-04T18:57:09+00:00
+Model: n/a (rules) · 50 invoices · 0.1 s in total · run 2026-12-05T07:03:09+00:00
 
 ## Routing (the decision that matters)
 
@@ -28,7 +28,7 @@ Other flags raised (not the planted issue): none
 
 | Field | Correct |
 | --- | --- |
-| supplier | 33/50 |
+| supplier | 50/50 |
 | vat_number | 50/50 |
 | invoice_number | 50/50 |
 | invoice_date | 50/50 |

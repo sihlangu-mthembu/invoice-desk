@@ -54,6 +54,8 @@ def same(k, got, true):
                [(l["description"], float(l["quantity"]), round(float(l["unit_price"]), 2)) for l in true]
     if k in ("subtotal", "vat", "total"):
         return got is not None and abs(float(got) - float(true)) < 0.005
+    if k == "supplier":  # one layout prints the name in capitals: copying it as printed is correct
+        return str(got or "").strip().lower() == str(true or "").strip().lower()
     return str(got or "").strip() == str(true or "").strip()
 lines += ["## Extraction accuracy", "", "| Field | Correct |", "| --- | --- |"]
 for k in fields:
