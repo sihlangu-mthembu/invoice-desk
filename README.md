@@ -40,18 +40,17 @@ The AI never decides whether an invoice gets paid. It only reads; the checks are
 ## Results
 50 synthetic invoices in three different layouts, from 8 fictional suppliers. 28 contain one or two planted errors across 9 types; 22 are clean. The answer key (`data/labels.json`) is never read by the pipeline, only by `evaluate.py`.
 
-**Gemini 3.1 Flash-Lite run** (2026-12-05; [full report](out/evaluation_gemini.md)):
+Same prompt, same checks, two models ([Bedrock report](out/evaluation_bedrock.md), [Gemini report](out/evaluation_gemini.md)):
 
-| Measure | Result |
-|---|---|
-| Problem invoices stopped for review | **28 of 28** (0 slipped through) |
-| Clean invoices sent for review by mistake | **0 of 22** |
-| Planted issues flagged with the right reason | **31 of 31**, across all 9 issue types |
-| Fields extracted correctly | **500 of 500** (10 fields × 50 invoices) |
-| Clean invoices exported to the Xero import file | 22 |
-| Time per invoice | about 8 s, mostly the free tier's rate limit |
+| Measure | **Amazon Bedrock (Nova Lite)** | Gemini 3.1 Flash-Lite |
+|---|---|---|
+| Problem invoices stopped for review | **28 of 28** (0 slipped through) | 28 of 28 |
+| Clean invoices sent for review by mistake | **0 of 22** | 0 of 22 |
+| Planted issues flagged with the right reason | **31 of 31**, all 9 types | 31 of 31 |
+| Fields extracted correctly | **500 of 500** | 500 of 500 |
+| Time per invoice | **about 1.8 s** | about 8 s (free-tier rate limit) |
 
-Amazon Bedrock is the intended model (same prompt, same checks, keyless GitHub Actions to AWS already set up); it runs as soon as the new AWS account's Bedrock quota is raised from zero.
+Bedrock runs from GitHub Actions through AWS OIDC: no AWS keys are stored anywhere.
 
 The test set is small and synthetic, and the regex baseline also scores 28/28 because it was written for these three layouts. The difference: the AI extractor needs no per-layout rules, and the grounding check stops it inventing a value.
 
