@@ -16,23 +16,25 @@ supplier invoice (PDF)
              (supplier, VAT number, invoice number, date, PO, lines, subtotal, VAT, total, bank account)
    │
    ▼
-2. Verify    code checks every key value the AI returned really appears on the invoice;
-             anything it can't find is flagged EXTRACTION_UNVERIFIED instead of trusted
+2. Verify    code checks every key value the AI returned really appears on the invoice at token
+             boundaries (stopping substring coincidences like 30.00 inside 230.00); anything it
+             can't verify is flagged EXTRACTION_UNVERIFIED instead of trusted
    │
    ▼
-3. Check     deterministic rules, no AI:
+3. Check     deterministic rules (O(1) indexed via APIndex), no AI:
              • VAT number is a valid SA format and matches the vendor master
-             • VAT is exactly 15%; lines, subtotal, VAT and total add up
-             • not a duplicate (same supplier + invoice number)
-             • three-way match: a real purchase order, price within 2% of the PO, quantity not more than received
-             • bank account matches the vendor master (fraud check)
+             • VAT is exactly 15%; lines, subtotal, VAT and total add up; no empty/negative lines; valid ISO date
+             • not a duplicate (normalised supplier + invoice number catching case/space/punctuation variants)
+             • three-way match: real PO, every line is on the PO, price within 2% of PO, and cumulative
+               quantity billed across split invoices does not exceed quantity received
+             • bank account matches the vendor master (BEC fraud check)
    │
-   ├── clean ───────► out/xero_bills_import_*.csv   (ready for Xero's bill import)
+   ├── clean ───────► out/xero_bills_import_*.csv   (formula-neutralised, ready for Xero)
    │
-   └── flagged ─────► out/exceptions_*.csv   a reviewer writes APPROVE / REJECT
-                            │
+   └── flagged ─────► out/exceptions_*.csv          (prioritised CRITICAL → HIGH → MEDIUM by Rand at stake)
+                            │                       a reviewer writes APPROVE / REJECT (note required on bank-change)
                             ▼
-                      apply_decisions.py adds approved invoices to the Xero file
+                      apply_decisions.py exports approved invoices idempotently + logs decisions to JSONL
 ```
 
 The AI never decides whether an invoice gets paid. It only reads; the checks are code, and a person signs off every exception.
@@ -55,6 +57,9 @@ Bedrock runs from GitHub Actions through AWS OIDC: no AWS keys are stored anywhe
 The test set is small and synthetic, and the regex baseline also scores 28/28 because it was written for these three layouts. The difference: the AI extractor needs no per-layout rules, and the grounding check stops it inventing a value.
 
 Regex baseline report: [`out/evaluation_rules.md`](out/evaluation_rules.md).
+
+### Adversarial scale & production hardening (`real/RESULT.md`)
+Evaluated on a held-back **2,000-invoice SA month-end AP ledger** (150 vendors, 2,500 POs, 2,500 GRNs, 460 planted fraud/defect cases across 12 classes; `real/PLAN.md` → frozen `6a856f0` → `real/RESULT.md`): **5 / 5 marks passed** — **`460 / 460` (100%)** recall and **`0 / 1,540`** false alarms (vs baseline `260 / 460`, which missed split-invoice cumulative PO over-billing, unordered PO lines, negative/empty lines, variant duplicates, and invalid dates), **`245.7x` faster** (`35.36 s → 0.144 s`) via `APIndex`, `pypdf 7.x` table-extraction compatibility restored on all 50 PDFs (`28/28` caught, `0/22` false alarms, `500/500` fields), idempotent Xero exports with mandatory BEC `BANK_DETAILS_CHANGED` notes and persistent JSONL audit logging, and **16 / 16** unit tests + `ruff check .` = 0 errors.
 
 ## Run it
 ```bash
