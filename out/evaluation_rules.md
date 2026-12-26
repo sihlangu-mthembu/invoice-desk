@@ -1,6 +1,6 @@
 # Invoice Desk evaluation: rules extractor
 
-Model: n/a (rules) · 50 invoices · 0.1 s in total · run 2026-12-05T07:03:09+00:00
+Model: n/a (rules) · 50 invoices · 1.8 s in total · run 2026-12-26T12:46:11+00:00
 
 ## Routing (the decision that matters)
 
@@ -22,7 +22,7 @@ Model: n/a (rules) · 50 invoices · 0.1 s in total · run 2026-12-05T07:03:09+0
 | VAT_MATH | 4 | 4 |
 | VAT_NUMBER_MISMATCH | 5 | 5 |
 
-Other flags raised (not the planted issue): none
+Other flags raised (not the planted issue): QTY_NOT_RECEIVED: INV_017.pdf, INV_042.pdf, INV_048.pdf
 
 ## Extraction accuracy
 

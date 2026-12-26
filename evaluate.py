@@ -19,9 +19,15 @@ labels = {l["file"]: l for l in json.loads((ROOT / "data" / "labels.json").read_
 res = {r["file"]: r for r in run["results"]}
 
 types = sorted({i for l in labels.values() for i in l["issues"]})
-lines = [f"# Invoice Desk evaluation: {a.extractor} extractor", "",
-         f"Model: {run['meta'].get('model') or 'n/a (rules)'} · {run['meta']['invoices']} invoices · "
-         f"{run['meta']['seconds_total']} s in total · run {run['meta']['run_at']}", ""]
+lines = [
+    f"# Invoice Desk evaluation: {a.extractor} extractor",
+    "",
+    (
+        f"Model: {run['meta'].get('model') or 'n/a (rules)'} · {run['meta']['invoices']} invoices · "
+        f"{run['meta']['seconds_total']} s in total · run {run['meta']['run_at']}"
+    ),
+    "",
+]
 
 # invoice-level routing: should it have gone to a person?
 should = {f for f, l in labels.items() if l["issues"]}

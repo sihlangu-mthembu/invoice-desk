@@ -7,8 +7,8 @@
   "invoices": 50,
   "clean": 22,
   "exceptions": 28,
-  "seconds_total": 0.1,
-  "run_at": "2026-12-05T07:03:09+00:00"
+  "seconds_total": 1.8,
+  "run_at": "2026-12-26T12:46:11+00:00"
  },
  "results": [
   {
@@ -18,7 +18,7 @@
    "total": 11211.35,
    "issues": [],
    "unverified_fields": [],
-   "extract_seconds": 0.0,
+   "extract_seconds": 0.04,
    "error": null,
    "extracted": {
     "supplier": "Highveld IT Hardware (Pty) Ltd",
@@ -580,7 +580,8 @@
    "invoice_number": "07-16316",
    "total": 16847.5,
    "issues": [
-    "DUPLICATE"
+    "DUPLICATE",
+    "QTY_NOT_RECEIVED"
    ],
    "unverified_fields": [],
    "extract_seconds": 0.0,
@@ -934,7 +935,7 @@
     "BANK_DETAILS_CHANGED"
    ],
    "unverified_fields": [],
-   "extract_seconds": 0.0,
+   "extract_seconds": 0.01,
    "error": null,
    "extracted": {
     "supplier": "Nkosi Security Services",
@@ -1455,7 +1456,8 @@
    "invoice_number": "07-10643",
    "total": 6992.0,
    "issues": [
-    "DUPLICATE"
+    "DUPLICATE",
+    "QTY_NOT_RECEIVED"
    ],
    "unverified_fields": [],
    "extract_seconds": 0.0,
@@ -1669,7 +1671,8 @@
    "invoice_number": "06-75329",
    "total": 11211.35,
    "issues": [
-    "DUPLICATE"
+    "DUPLICATE",
+    "QTY_NOT_RECEIVED"
    ],
    "unverified_fields": [],
    "extract_seconds": 0.0,
