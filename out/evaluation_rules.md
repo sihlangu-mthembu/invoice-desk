@@ -1,6 +1,6 @@
 # Invoice Desk evaluation: rules extractor
 
-Model: n/a (rules) · 50 invoices · 1.8 s in total · run 2026-12-26T12:46:11+00:00
+Model: n/a (rules) · 50 invoices · 0.1 s in total · run 2026-12-26T21:39:54+00:00
 
 ## Routing (the decision that matters)
 

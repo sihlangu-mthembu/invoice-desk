@@ -61,6 +61,24 @@ Regex baseline report: [`out/evaluation_rules.md`](out/evaluation_rules.md).
 ### Adversarial scale & production hardening (`real/RESULT.md`)
 Evaluated on a held-back **2,000-invoice SA month-end AP ledger** (150 vendors, 2,500 POs, 2,500 GRNs, 460 planted fraud/defect cases across 12 classes; `real/PLAN.md` → frozen `6a856f0` → `real/RESULT.md`): **5 / 5 marks passed** — **`460 / 460` (100%)** recall and **`0 / 1,540`** false alarms (vs baseline `260 / 460`, which missed split-invoice cumulative PO over-billing, unordered PO lines, negative/empty lines, variant duplicates, and invalid dates), **`245.7x` faster** (`35.36 s → 0.144 s`) via `APIndex`, `pypdf 7.x` table-extraction compatibility restored on all 50 PDFs (`28/28` caught, `0/22` false alarms, `500/500` fields), idempotent Xero exports with mandatory BEC `BANK_DETAILS_CHANGED` notes and persistent JSONL audit logging, and **16 / 16** unit tests + `ruff check .` = 0 errors.
 
+### What an audit changed (26 December 2026)
+A second look at the hardening above, by a different AI than the one that built it, tried frauds it hadn't been tested on. These got through, and no longer do:
+
+| What was tried | Before |
+|---|---|
+| Delete `BANK_DETAILS_CHANGED` from the review sheet, then approve | Exported for payment, no note asked for |
+| Approve a duplicate or an unknown supplier | No note asked for |
+| Change the invoice after it was reviewed | The new amount was exported |
+| Amounts that aren't numbers | Read as clean |
+| A second supplier in the vendor master with the same name, or the same bank account | Not mentioned |
+| The same bill under a new number | Only caught when it went over the quantity received |
+| An invoice that says "our banking details have changed" | Not noticed if the old account number was read |
+| Approve an invoice with no real date | The whole run stopped |
+
+The log of decisions now says who decided, and each line is chained to the one before: check it with `python apply_decisions.py --verify-log --head 12:3f9c...`, where the head is the line printed after each run. Without a head kept elsewhere, lines cut off the end can't be seen.
+
+Both tests above were run again on the new code: 460 of 460 caught, 0 of 1,540 false alarms; 28 of 28 and 0 of 22 on the 50 PDFs. An AI did the audit and the fixes. No person has reviewed them yet.
+
 ## Run it
 ```bash
 pip install -r requirements.txt
@@ -76,7 +94,7 @@ On GitHub, the **run** workflow does the Bedrock run: [`aws/setup_github_oidc.sh
 | Path | What |
 |---|---|
 | `invoice_desk/extract.py` | PDF text, Bedrock extractor, regex baseline, grounding check |
-| `invoice_desk/checks.py` | The 11 accounts-payable checks |
+| `invoice_desk/checks.py` | The accounts-payable checks |
 | `run.py` | Pipeline: extract → verify → check → route; writes results, exceptions and the Xero file |
 | `apply_decisions.py` | Exports invoices a reviewer approved |
 | `evaluate.py` | Scores a run against the answer key |

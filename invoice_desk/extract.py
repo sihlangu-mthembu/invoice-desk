@@ -178,7 +178,7 @@ def rules_extract(text: str) -> dict:
     for fmt, rx in DATE_PATTERNS:
         m = re.search(rx, text)
         if m:
-            d["invoice_date"] = dt.datetime.strptime(m.group(0), fmt).date().isoformat()
+            d["invoice_date"] = dt.datetime.strptime(m.group(0), fmt).date().isoformat()  # noqa: DTZ007
             break
     lines, rows = [], text.splitlines()
     # Modern pypdf (>= 6/7) emits table rows on a single line: "<desc> <qty> R <unit> R <amount>"

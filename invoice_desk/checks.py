@@ -3,6 +3,7 @@
 from __future__ import annotations
 
 import datetime as dt
+import math
 import re
 from collections import defaultdict
 
@@ -18,7 +19,9 @@ REASONS = {
     "VAT_MATH": "VAT is not 15% of the subtotal",
     "TOTAL_MATH": "Lines, subtotal, VAT and total do not add up",
     "INVALID_LINE_OR_AMOUNT": "Invoice has no lines, or a non-positive quantity, unit price, or total",
-    "INVALID_DATE": "Invoice date is missing or not a valid YYYY-MM-DD calendar date",
+    "INVALID_DATE": "Invoice date is missing, not a real date, or later than today",
+    "VENDOR_MASTER_CLASH": "The vendor master holds this name, or this bank account, under more than one supplier",
+    "POSSIBLE_DUPLICATE": "Same supplier, date and total as an earlier invoice, under another number",
     "MISSING_INVOICE_NUMBER": "Invoice number is blank",
     "DUPLICATE": "Same supplier and invoice number as an earlier invoice",
     "NO_PO": "No valid purchase order quoted",
@@ -28,9 +31,10 @@ REASONS = {
     "BANK_DETAILS_CHANGED": "Bank account differs from the vendor master (possible fraud)",
 }
 
-CRITICAL_FLAGS = frozenset({"BANK_DETAILS_CHANGED", "DUPLICATE", "UNKNOWN_SUPPLIER"})
+CRITICAL_FLAGS = frozenset({"BANK_DETAILS_CHANGED", "DUPLICATE", "UNKNOWN_SUPPLIER", "VENDOR_MASTER_CLASH"})
 HIGH_FLAGS = frozenset(
     {
+        "POSSIBLE_DUPLICATE",
         "QTY_NOT_RECEIVED",
         "PRICE_ABOVE_PO",
         "NO_PO",
@@ -41,7 +45,7 @@ HIGH_FLAGS = frozenset(
 )
 PRIORITY_RANK = {"CRITICAL": 0, "HIGH": 1, "MEDIUM": 2}
 
-_KEY_RE = re.compile(r"\((pty)\)|\bltd\b|\bcc\b|\bco\.?|[^a-z0-9 ]")
+_KEY_RE = re.compile(r"\((pty)\)|\bltd\b|\bcc\b|\bco\b\.?|[^a-z0-9 ]")
 _INV_NUM_RE = re.compile(r"[^a-z0-9]")
 _VAT_RE = re.compile(r"4\d{9}")
 _FORMULA_TRIGGERS = ("=", "+", "-", "@")
@@ -54,8 +58,9 @@ def _key(name: str) -> str:
 
 
 def _inv_num_key(number: str) -> str:
-    """Normalise invoice numbers so case, spaces, and punctuation variants still match duplicates."""
-    return _INV_NUM_RE.sub("", (number or "").lower())
+    """Normalise invoice numbers so case, spaces, punctuation, leading zeros and look-alikes (O for 0, I or l for 1) still match."""
+    flat = _INV_NUM_RE.sub("", (number or "").lower()).translate(str.maketrans("oil", "011"))
+    return flat.lstrip("0") or flat
 
 
 def valid_sa_vat(v: str) -> bool:
@@ -70,6 +75,35 @@ def valid_iso_date(v: str | None) -> bool:
     except ValueError:
         return False
     return True
+
+
+def vendor_clashes(vendors: list[dict]) -> set[str]:
+    """Names of suppliers that share a name or a bank account with another one: how a shadow supplier gets paid."""
+    names, accounts = defaultdict(set), defaultdict(set)
+    for v in vendors:
+        names[_key(v["name"])].add(v["vendor_id"])
+        accounts[v.get("account_number", "")].add(v["vendor_id"])
+    return {_key(v["name"]) for v in vendors
+            if len(names[_key(v["name"])]) > 1 or (v.get("account_number") and len(accounts[v["account_number"]]) > 1)}
+
+
+_NEW_BANK = re.compile(
+    r"\b(?:new|changed|updated|revised)\W+(?:\w+\W+){0,2}?(?:bank(?:ing)?\W+(?:details|account)|account\W+(?:details|number))\b"
+    r"|\b(?:bank(?:ing)?\W+(?:details|account)|account\W+(?:details|number))\W+(?:\w+\W+){0,4}?(?:changed|updated)\b",
+    re.IGNORECASE,
+)
+
+
+def says_bank_changed(text: str) -> bool:
+    """The invoice itself announces new banking details, whatever account number was read from it."""
+    return bool(_NEW_BANK.search(text))
+
+
+def _bad_number(x) -> bool:
+    try:
+        return x is not None and not math.isfinite(float(x))
+    except (TypeError, ValueError):
+        return True
 
 
 def priority_for(issues: list[str]) -> str:
@@ -95,9 +129,11 @@ class APIndex:
     """Pre-indexed O(1) lookup tables for month-end AP checking and cumulative PO tracking."""
 
     def __init__(self, vendors: list[dict], pos: list[dict], grns: list[dict]):
+        self.clashes = vendor_clashes(vendors)
         self.vendors_by_key: dict[str, dict] = {}
         for v in vendors:
-            self.vendors_by_key[_key(v["name"])] = v
+            self.vendors_by_key.setdefault(_key(v["name"]), v)
+        self.seen_totals: set[tuple] = set()
 
         self.po_vendor: dict[str, set[str]] = defaultdict(set)
         self.po_lines: dict[tuple[str, str], dict] = {}
@@ -118,6 +154,7 @@ class APIndex:
         inv_key = _inv_num_key(inv.get("invoice_number", ""))
         if sup_key and inv_key:
             self.seen_keys.add((sup_key, inv_key))
+        self.seen_totals.add((sup_key, inv.get("invoice_date"), inv.get("total")))
         po_num = (inv.get("po_number") or "").strip()
         if po_num and not is_duplicate:
             for line in inv.get("lines") or []:
@@ -136,6 +173,7 @@ def check(
     unverified: list,
     *,
     index: APIndex | None = None,
+    today: dt.date | None = None,
 ) -> list[str]:
     issues: list[str] = []
     if unverified:
@@ -146,7 +184,8 @@ def check(
     if not inv_num_key:
         issues.append("MISSING_INVOICE_NUMBER")
 
-    if "invoice_date" in inv and not valid_iso_date(inv.get("invoice_date")):
+    if "invoice_date" in inv and (not valid_iso_date(inv.get("invoice_date"))
+                                  or (today and dt.date.fromisoformat(inv["invoice_date"].strip()) > today)):
         issues.append("INVALID_DATE")
 
     if index is not None:
@@ -167,6 +206,7 @@ def check(
     lines = inv.get("lines") or []
     if (
         not lines
+        or any(_bad_number(x) for x in (sub, vat, tot, *(line[k] for line in lines for k in ("quantity", "unit_price"))))
         or any(float(line["quantity"]) <= 0 or float(line["unit_price"]) < 0 for line in lines)
         or (tot is not None and float(tot) <= 0)
     ):
@@ -188,6 +228,13 @@ def check(
             )
         if is_dup:
             issues.append("DUPLICATE")
+        elif tot is not None and inv.get("invoice_date") and (
+            (sup_key, inv["invoice_date"], tot) in index.seen_totals if index is not None
+            else any(s.get("supplier_key") == sup_key and (s.get("invoice_date"), s.get("total")) == (inv["invoice_date"], tot) for s in seen)
+        ):
+            issues.append("POSSIBLE_DUPLICATE")
+    if sup_key in (index.clashes if index is not None else vendor_clashes(vendors)):
+        issues.append("VENDOR_MASTER_CLASH")
 
     po_num = (inv.get("po_number") or "").strip()
     if index is not None:

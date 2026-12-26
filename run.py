@@ -26,6 +26,7 @@ from invoice_desk.checks import (
     check,
     priority_for,
     safe_csv_cell,
+    says_bank_changed,
     valid_iso_date,
 )
 from invoice_desk.extract import (
@@ -102,7 +103,9 @@ def main() -> None:
             inv = {"supplier": "", "invoice_number": "", "total": None}
         else:
             unverified = verify_grounding(inv, text)
-            issues = check(inv, vendors, pos, grns, seen, unverified, index=index)
+            issues = check(inv, vendors, pos, grns, seen, unverified, index=index, today=dt.datetime.now(dt.UTC).astimezone().date())
+            if says_bank_changed(text) and "BANK_DETAILS_CHANGED" not in issues:
+                issues.append("BANK_DETAILS_CHANGED")
             index.record(inv, is_duplicate="DUPLICATE" in issues)
             seen.append(
                 {
